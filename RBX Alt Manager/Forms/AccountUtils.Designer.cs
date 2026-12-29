@@ -146,7 +146,6 @@
             this.textBox3.Name = "textBox3";
             this.textBox3.Size = new System.Drawing.Size(167, 20);
             this.textBox3.TabIndex = 5;
-            this.textBox3.Text = "Email";
             this.EmailTip.SetToolTip(this.textBox3, "Email requires the \"Current Password\" to be filled in");
             // 
             // textBox5
@@ -158,7 +157,6 @@
             this.textBox5.Name = "textBox5";
             this.textBox5.Size = new System.Drawing.Size(52, 20);
             this.textBox5.TabIndex = 11;
-            this.textBox5.Text = "Pin";
             this.textBox5.Enter += new System.EventHandler(this.textBox5_Enter);
             this.textBox5.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.textBox5_KeyPress);
             // 

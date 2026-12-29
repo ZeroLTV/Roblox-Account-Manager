@@ -98,8 +98,10 @@ namespace RBX_Alt_Manager
 
         public static void SetDarkBar(IntPtr Handle)
         {
-            if (ThemeEditor.UseDarkTopBar && DwmSetWindowAttribute(Handle, 19, new[] { 1 }, 4) != 0)
-                DwmSetWindowAttribute(Handle, 20, new[] { 1 }, 4);
+            int[] Dark = { ThemeEditor.UseDarkTopBar ? 1 : 0 };
+
+            if (DwmSetWindowAttribute(Handle, 19, Dark, 4) != 0)
+                DwmSetWindowAttribute(Handle, 20, Dark, 4);
         }
 
         public AccountManager()
@@ -176,8 +178,7 @@ namespace RBX_Alt_Manager
 
             if (ThemeEditor.UseDarkTopBar) Icon = Properties.Resources.team_KX4_icon_white; // this has to go after or icon wont actually change
 
-            AccountsView.UnfocusedHighlightBackgroundColor = Color.FromArgb(0, 150, 215);
-            AccountsView.UnfocusedHighlightForegroundColor = Color.FromArgb(240, 240, 240);
+            SetupControls();
 
             SimpleDropSink sink = AccountsView.DropSink as SimpleDropSink;
             sink.CanDropBetween = true;
@@ -186,7 +187,7 @@ namespace RBX_Alt_Manager
             sink.CanDropOnSubItem = false;
             sink.CanDrop += Sink_CanDrop;
             sink.Dropped += Sink_Dropped;
-            sink.FeedbackColor = Color.FromArgb(33, 33, 33);
+            sink.FeedbackColor = ThemeEditor.Accent;
 
             AccountsView.AlwaysGroupByColumn = Group;
 
@@ -221,6 +222,106 @@ namespace RBX_Alt_Manager
 
                     Prompts.Set("VCPrompted", "1");
                 });
+        }
+
+        private void SetupControls()
+        {
+            Skin.SetPrimary(JoinServer, UnlockButton, SetPasswordButton);
+
+            Skin.SetPlaceholder(SearchBox, "Search accounts (Ctrl+F)");
+            Skin.SetPlaceholder(JobID, "Any server");
+            Skin.SetPlaceholder(UserID, "Username to follow");
+            Skin.SetPlaceholder(Alias, "Alias");
+            Skin.SetPlaceholder(DescriptionBox, "Description");
+            PlaceID.AccessibleName = "Place ID";
+
+            Skin.SetIcon(ConfigButton, "\uE713", "Settings", SaveTooltip, "Settings");
+            Skin.SetIcon(SaveToAccount, "\uE74E", "Save to account", null, null);
+            Skin.SetIcon(HistoryIcon, "\uE81C", "Recent games", SaveTooltip, "Recent games");
+            Skin.SetIcon(ShuffleIcon, "\uE8B1", "Shuffle Job ID", null, null, () => ShuffleJobID ? ThemeEditor.Accent : Skin.Muted);
+            Skin.SetIcon(JoinDiscord, null, "Discord", SaveTooltip, "Join the Discord server");
+            Skin.SetIcon(DonateButton, "\uEB51", "Donate", SaveTooltip, "Donate to ic3w0lf, who made Roblox Account Manager");
+            Skin.SetIcon(ArgumentsB, null, "Launch arguments", SaveTooltip, "Launch arguments");
+
+            SaveTooltip.SetToolTip(BrowserButton, "Change the password, email and privacy settings of the selected account");
+            SaveTooltip.SetToolTip(LaunchNexus, "Relaunch accounts automatically and control them while they're in game");
+
+            Skin.RemoveImageMargin(AccountsStrip, AddAccountsStrip, OpenBrowserStrip);
+
+            AccountsView.RowHeight = Skin.Scaled(38);
+            AccountsView.CellToolTipShowing += (s, e) => { if (e.Column == Username && e.Model is Account account && !string.IsNullOrEmpty(account.LaunchErrorDetails)) e.Text = account.LaunchErrorDetails; };
+            AccountsView.KeyDown += AccountsView_KeyDown;
+            PlaceID.KeyDown += JoinOnEnter;
+            JobID.KeyDown += JoinOnEnter;
+            UserID.KeyDown += (s, e) => { if (e.KeyCode == Keys.Enter) { e.SuppressKeyPress = true; Follow.PerformClick(); } };
+            PasswordSelectionTB.KeyDown += (s, e) => { if (e.KeyCode == Keys.Enter) { e.SuppressKeyPress = true; SetPasswordButton.PerformClick(); } };
+
+            UpdateEmptyMessage();
+        }
+
+        private void JoinOnEnter(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode != Keys.Enter || IsLaunching) return; // Join Server is a stop button while accounts are launching
+
+            e.SuppressKeyPress = true;
+            JoinServer.PerformClick();
+        }
+
+        private void AccountsView_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Delete)
+            {
+                e.SuppressKeyPress = true;
+                Remove.PerformClick();
+            }
+            else
+                JoinOnEnter(sender, e);
+        }
+
+        protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+        {
+            if (keyData == (Keys.Control | Keys.F) && !PasswordPanel.Visible)
+            {
+                SearchBox.Focus();
+                SearchBox.SelectAll();
+
+                return true;
+            }
+
+            return base.ProcessCmdKey(ref msg, keyData);
+        }
+
+        private void UpdateEmptyMessage() =>
+            AccountsView.EmptyListMsg = string.IsNullOrWhiteSpace(SearchBox.Text) ? "No accounts yet. Click Add Account to log in to your first one." : $"No accounts match \"{SearchBox.Text.Trim()}\"";
+
+        private void SearchBox_TextChanged(object sender, EventArgs e)
+        {
+            string Search = SearchBox.Text.Trim();
+
+            UpdateEmptyMessage();
+
+            bool Matches(string Value) => Value != null && Value.IndexOf(Search, StringComparison.OrdinalIgnoreCase) >= 0;
+
+            AccountsView.ModelFilter = Search.Length == 0 ? null : new ModelFilter(Item => Item is Account account && (Matches(account.Username) || Matches(account.Alias) || Matches(account.Description) || Matches(account.Group)));
+
+            if (AccountsView.ShowGroups) AccountsView.BuildGroups();
+        }
+
+        private void SearchBox_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Escape)
+            {
+                e.SuppressKeyPress = true;
+                SearchBox.Text = string.Empty;
+                AccountsView.Focus();
+            }
+            else if (e.KeyCode == Keys.Down || e.KeyCode == Keys.Enter)
+            {
+                e.SuppressKeyPress = true;
+                AccountsView.Focus();
+
+                if (AccountsView.SelectedObjects.Count == 0 && AccountsView.GetItemCount() > 0) AccountsView.SelectedIndex = 0;
+            }
         }
 
         private void Sink_CanDrop(object sender, OlvDropEventArgs e)
@@ -479,6 +580,8 @@ namespace RBX_Alt_Manager
             EncryptionSelectionPanel.Visible = false;
             PasswordLayoutPanel.Visible = false;
             PasswordSelectionPanel.Visible = true;
+            RestartPasswordSelection();
+            PasswordSelectionTB.Focus();
         }
 
         private ReadOnlyMemory<byte> LastHash = null;
@@ -492,29 +595,47 @@ namespace RBX_Alt_Manager
             }
 
             byte[] Hash = CryptoHash.Hash(PasswordSelectionTB.Text);
-
-            PasswordHash = new ReadOnlyMemory<byte>(ProtectedData.Protect(Hash, Array.Empty<byte>(), DataProtectionScope.CurrentUser));
+            var ProtectedHash = new ReadOnlyMemory<byte>(ProtectedData.Protect(Hash, Array.Empty<byte>(), DataProtectionScope.CurrentUser));
 
             if (LastHash.IsEmpty)
             {
-                LastHash = new ReadOnlyMemory<byte>(PasswordHash.ToArray());
+                LastHash = ProtectedHash;
                 PasswordSelectionTB.Text = string.Empty;
-                MessageBox.Show("Please confirm your password.", "Roblox Account Manager", MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+                PasswordSelectionTB.Focus();
+                Password2Label.Text = "Type it again";
             }
             else
             {
                 if (ProtectedData.Unprotect(LastHash.ToArray(), Array.Empty<byte>(), DataProtectionScope.CurrentUser).SequenceEqual(Hash.ToArray()))
                 {
+                    PasswordHash = ProtectedHash;
                     SaveAccounts(true, true);
 
-                    PasswordSelectionTB.Text = string.Empty;
+                    RestartPasswordSelection();
                     PasswordPanel.Visible = false;
-
-                    LastHash = null;
                 }
                 else
-                    MessageBox.Show("You have entered the wrong password, please try again.", "Roblox Account Manager", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                {
+                    RestartPasswordSelection();
+                    MessageBox.Show("The passwords don't match, please choose your password again.", "Roblox Account Manager", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    PasswordSelectionTB.Focus();
+                }
             }
+        }
+
+        private void RestartPasswordSelection()
+        {
+            LastHash = null;
+            PasswordSelectionTB.Text = string.Empty;
+            Password2Label.Text = "Choose a password";
+        }
+
+        private void PasswordBackButton_Click(object sender, EventArgs e)
+        {
+            RestartPasswordSelection();
+
+            PasswordSelectionPanel.Visible = false;
+            EncryptionSelectionPanel.Visible = true;
         }
 
         CancellationTokenSource PasswordSelectionCancellationToken;
@@ -629,6 +750,8 @@ namespace RBX_Alt_Manager
             if (!big) prompt.AcceptButton = confirmation;
 
             prompt.Rescale();
+            Skin.SetPrimary(confirmation);
+            Skin.Apply(prompt);
 
             return prompt.ShowDialog() == DialogResult.OK ? textBox.Text : "/UC";
         }
@@ -745,8 +868,8 @@ namespace RBX_Alt_Manager
                 });
             }
 
-            if (!General.Get<bool>("DisableAgingAlert"))
-                Username.Renderer = new AccountRenderer();
+            Username.Renderer = new AccountRenderer();
+            Avatars.Loaded += () => { if (!IsDisposed) AccountsView.InvokeIfRequired(() => AccountsView.Invalidate()); };
 
             try
             {
@@ -839,7 +962,8 @@ namespace RBX_Alt_Manager
             AccountsView.HeaderStyle = ThemeEditor.ShowHeaders ? (AccountsView.ShowGroups ? ColumnHeaderStyle.Nonclickable : ColumnHeaderStyle.Clickable) : ColumnHeaderStyle.None;
             AccountsView.CellEditActivation = ObjectListView.CellEditActivateMode.DoubleClick;
 
-            Controls.ApplyTheme();
+            Skin.Apply(this);
+            SetStatus(StatusText, StatusIsError);
 
             afform.ApplyTheme();
             ServerListForm.ApplyTheme();
@@ -1420,13 +1544,22 @@ namespace RBX_Alt_Manager
 
         private void AccountsView_SelectedIndexChanged(object sender, EventArgs e)
         {
+            UtilsForm?.ShowAccount(AccountsView.SelectedObjects.Count == 1 ? AccountsView.SelectedObject as Account : null);
+
             if (AccountsView.SelectedItems.Count != 1)
             {
                 SelectedAccount = null;
                 SelectedAccountItem = null;
 
                 if (AccountsView.SelectedObjects.Count > 1)
+                {
                     SelectedAccounts = AccountsView.SelectedObjects.Cast<Account>().ToList();
+
+                    // Leaving the first account's text here made it easy to copy it to every other account by accident
+                    Alias.Text = DescriptionBox.Text = string.Empty;
+                    Skin.SetPlaceholder(Alias, $"Alias for {SelectedAccounts.Count} accounts");
+                    Skin.SetPlaceholder(DescriptionBox, $"Description for {SelectedAccounts.Count} accounts");
+                }
 
                 return;
             }
@@ -1438,6 +1571,8 @@ namespace RBX_Alt_Manager
 
             AccountsView.HideSelection = false;
 
+            Skin.SetPlaceholder(Alias, "Alias");
+            Skin.SetPlaceholder(DescriptionBox, "Description");
             Alias.Text = SelectedAccount.Alias;
             DescriptionBox.Text = SelectedAccount.Description;
 
@@ -1445,8 +1580,22 @@ namespace RBX_Alt_Manager
             if (!string.IsNullOrEmpty(SelectedAccount.GetField("SavedJobId"))) JobID.Text = SelectedAccount.GetField("SavedJobId");
         }
 
+        private bool ConfirmEdit(string Field, string Value)
+        {
+            int Count = AccountsView.SelectedObjects.Count;
+
+            if (Count == 0) { SetStatus("Select an account in the list first", true); return false; }
+            if (Count == 1) return true;
+
+            string Question = string.IsNullOrEmpty(Value) ? $"Clear the {Field} of {Count} accounts?" : $"Change the {Field} of {Count} accounts to \"{(Value.Length > 100 ? Value.Substring(0, 100) + "..." : Value)}\"?";
+
+            return MessageBox.Show($"{Question}\n\nWhat they have now will be replaced.", "Roblox Account Manager", MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2) == DialogResult.Yes;
+        }
+
         private void SetAlias_Click(object sender, EventArgs e)
         {
+            if (!ConfirmEdit("alias", Alias.Text)) return;
+
             foreach (Account account in AccountsView.SelectedObjects)
                 account.Alias = Alias.Text;
 
@@ -1455,6 +1604,8 @@ namespace RBX_Alt_Manager
 
         private void SetDescription_Click(object sender, EventArgs e)
         {
+            if (!ConfirmEdit("description", DescriptionBox.Text)) return;
+
             foreach (Account account in AccountsView.SelectedObjects)
                 account.Description = DescriptionBox.Text;
 
@@ -1463,12 +1614,27 @@ namespace RBX_Alt_Manager
 
         private void JoinServer_Click(object sender, EventArgs e)
         {
+            if (IsLaunching)
+            {
+                CancelLaunching();
+                SetStatus("Stopping after the current account...");
+
+                return;
+            }
+
+            if (AccountsView.SelectedObjects.Count == 0)
+            {
+                SetStatus(AccountsList.Count == 0 ? "Add an account first" : "Select an account in the list first", true);
+
+                return;
+            }
+
             Match IDMatch = Regex.Match(PlaceID.Text, @"\/games\/(\d+)[\/|\?]?"); // idiotproofing
 
             if (PlaceID.Text.Contains("privateServerLinkCode") && IDMatch.Success)
                 JobID.Text = PlaceID.Text;
 
-            Game G = RecentGames.FirstOrDefault(RG => RG.Details.filteredName == PlaceID.Text);
+            Game G = RecentGames?.FirstOrDefault(RG => RG?.Details?.filteredName == PlaceID.Text);
 
             if (G != null)
                 PlaceID.Text = G.Details.placeId.ToString();
@@ -1477,7 +1643,13 @@ namespace RBX_Alt_Manager
 
             bool VIPServer = JobID.TextLength > 4 && JobID.Text.Substring(0, 4) == "VIP:";
 
-            if (!long.TryParse(PlaceID.Text, out long PlaceId)) return;
+            if (!long.TryParse(PlaceID.Text, out long PlaceId))
+            {
+                SetStatus("Enter a Place ID or paste a link to the game", true);
+                PlaceID.Focus();
+
+                return;
+            }
 
             if (!PlaceTimer.Enabled)
                 _ = Task.Run(() => AddRecentGame(new Game(PlaceId)));
@@ -1496,19 +1668,21 @@ namespace RBX_Alt_Manager
                 }
                 else if (SelectedAccount != null)
                 {
-                    string res = await SelectedAccount.JoinServer(PlaceId, VIPServer ? JobID.Text.Substring(4) : JobID.Text, false, VIPServer);
-
-                    if (!res.Contains("Success"))
-                        MessageBox.Show(res);
+                    await LaunchAccount(SelectedAccount, PlaceId, VIPServer ? JobID.Text.Substring(4) : JobID.Text, false, VIPServer);
                 }
             }).Start();
         }
 
         private async void Follow_Click(object sender, EventArgs e)
         {
+            if (AccountsView.SelectedObjects.Count == 0) { SetStatus("Select an account in the list first", true); return; }
+            if (string.IsNullOrWhiteSpace(UserID.Text)) { SetStatus("Enter the username of who you want to follow", true); UserID.Focus(); return; }
+
             if (!GetUserID(UserID.Text, out long UserId, out var Response))
             {
-                MessageBox.Show($"[{Response.StatusCode} {Response.StatusDescription}] Failed to get UserId: {Response.Content}");
+                Program.Logger.Error($"[{Response.StatusCode} {Response.StatusDescription}] Failed to get UserId: {Response.Content}");
+                SetStatus(Response.StatusCode == HttpStatusCode.OK ? $"There's no user called {UserID.Text}" : "Couldn't reach Roblox, try again in a moment", true);
+
                 return;
             }
     
@@ -1525,10 +1699,7 @@ namespace RBX_Alt_Manager
             }
             else if (SelectedAccount != null)
             {
-                string res = await SelectedAccount.JoinServer(UserId, "", true);
-
-                if (!res.Contains("Success"))
-                    MessageBox.Show(res);
+                await LaunchAccount(SelectedAccount, UserId, "", true);
             }
         }
 
@@ -1558,7 +1729,7 @@ namespace RBX_Alt_Manager
 
             AccountsView.BeginUpdate();
 
-            Username.Width = HideUsernamesCheckbox.Checked ? 0 : (int)(120 * Program.Scale);
+            Username.Width = HideUsernamesCheckbox.Checked ? 0 : (int)(210 * Program.Scale);
 
             AccountsView.EndUpdate();
         }
@@ -1614,7 +1785,7 @@ namespace RBX_Alt_Manager
         {
             if (SelectedAccount == null)
             {
-                MessageBox.Show("No Account Selected!");
+                SetStatus(AccountsView.SelectedObjects.Count > 1 ? "Select only one account" : "Select an account in the list first", true);
                 return;
             }
 
@@ -1951,6 +2122,8 @@ namespace RBX_Alt_Manager
 
             string Code = ShowDialog("Code", "Quick Log In");
 
+            if (Code == "/UC") return; // User Cancelled
+
             if (Code.Length != 6) { MessageBox.Show("Quick Log In codes requires 6 characters", "Quick Log In", MessageBoxButtons.OK, MessageBoxIcon.Warning); return; }
 
             await SelectedAccount.QuickLogIn(Code);
@@ -2004,11 +2177,24 @@ namespace RBX_Alt_Manager
 
             bool AsyncJoin = General.Get<bool>("AsyncJoin");
             CancellationTokenSource Token = LauncherToken;
+            CancellationToken Cancelled = Token.Token;
+            int Opened = 0, Failed = 0;
 
-            foreach (Account account in Accounts)
+            void SetLaunching(bool Launching) => this.InvokeIfRequired(() =>
             {
-                if (Token.IsCancellationRequested) break;
+                IsLaunching = Launching;
+                JoinServer.Text = Launching ? "Stop" : "Join Server";
+            });
 
+            SetLaunching(true);
+
+            foreach (Account account in Accounts) SetLaunchStatus(account, "Waiting");
+
+            for (int i = 0; i < Accounts.Count; i++)
+            {
+                if (Cancelled.IsCancellationRequested) break;
+
+                Account account = Accounts[i];
                 long PlaceId = PlaceID;
                 string JobId = JobID;
 
@@ -2018,20 +2204,39 @@ namespace RBX_Alt_Manager
                     if (!string.IsNullOrEmpty(account.GetField("SavedJobId"))) JobId = account.GetField("SavedJobId");
                 }
 
-                await account.JoinServer(PlaceId, JobId, FollowUser, VIPServer);
-
-                if (AsyncJoin)
-                {
-                    while (!LaunchNext)
-                        await Task.Delay(50);
-                }
-                else
-                    await Task.Delay(Delay * 1000);
+                SetStatus($"Opening {i + 1} of {Accounts.Count}{(Failed > 0 ? $", {Failed} failed" : "")}");
 
                 LaunchNext = false;
+
+                bool Success = await LaunchAccount(account, PlaceId, JobId, FollowUser, VIPServer);
+
+                if (Success) Opened++; else Failed++;
+
+                if (i == Accounts.Count - 1) break;
+
+                try
+                {
+                    if (!AsyncJoin)
+                        await Task.Delay(Delay * 1000, Cancelled);
+                    else
+                        while (Success && !LaunchNext) // An account that failed never asks for the next one
+                            await Task.Delay(50, Cancelled);
+                }
+                catch (OperationCanceledException) { break; }
             }
 
             LaunchNext = false;
+
+            foreach (Account account in Accounts)
+                if (account.LaunchStatus == "Waiting") SetLaunchStatus(account, null);
+
+            if (LauncherToken == Token) // Otherwise something else has started launching accounts
+            {
+                bool Stopped = Opened + Failed < Accounts.Count;
+
+                SetLaunching(false);
+                SetStatus($"{(Stopped ? "Stopped. " : "")}Opened {Opened} of {Accounts.Count}{(Failed > 0 ? $", {Failed} failed" : "")}", Failed > 0);
+            }
 
             Token.Cancel();
             Token.Dispose();
@@ -2082,6 +2287,10 @@ namespace RBX_Alt_Manager
                 IniSettings.Save("RAMSettings.ini");
             }
 
+            ShuffleIcon.Invalidate();
+
+            if (Skin.HasIcons) return;
+
             if (ShuffleJobID)
                 if (ThemeEditor.LightImages)
                     ShuffleIcon.ColorImage(87, 245, 102);
@@ -2095,6 +2304,72 @@ namespace RBX_Alt_Manager
                     ShuffleIcon.ColorImage(0, 0, 0);
             }
         }
+
+        #region Status
+
+        private string StatusText;
+        private bool StatusIsError, IsLaunching;
+
+        /// <summary>
+        /// Shows a message below the Join Server button. Without a message it shows if Low Spec Mode is on.
+        /// </summary>
+        public void SetStatus(string Text, bool IsError = false) => this.InvokeIfRequired(() =>
+        {
+            StatusText = Text;
+            StatusIsError = IsError;
+
+            LowSpecPreset LowSpec = LowSpecMode.Options.Preset;
+
+            StatusLabel.Text = !string.IsNullOrEmpty(Text) ? Text : (LowSpec == LowSpecPreset.Off ? string.Empty : $"Low Spec Mode: {LowSpec}");
+            StatusLabel.ForeColor = IsError ? Skin.Bad : Skin.Muted;
+        });
+
+        private void SetLaunchStatus(Account account, string Status, string Error = null, string Details = null)
+        {
+            account.LaunchStatus = Status;
+            account.LaunchError = Error;
+            account.LaunchErrorDetails = Details;
+
+            AccountsView.InvokeIfRequired(() => AccountsView.RefreshObject(account));
+        }
+
+        /// <summary>
+        /// Launches an account while showing what's happening in the account list.
+        /// </summary>
+        /// <returns>true if the account was launched</returns>
+        private async Task<bool> LaunchAccount(Account account, long PlaceID, string JobID, bool FollowUser, bool VIPServer = false)
+        {
+            string Result;
+
+            SetLaunchStatus(account, "Opening...");
+            if (!IsLaunching) SetStatus($"Opening {account.Username}...");
+
+            try { Result = await account.JoinServer(PlaceID, JobID, FollowUser, VIPServer); }
+            catch (Exception x)
+            {
+                Program.Logger.Error($"Failed to launch {account.Username}: {x}");
+                Result = $"ERROR: {x.Message}";
+            }
+
+            if (Result.Contains("Success"))
+            {
+                SetLaunchStatus(account, "Opened");
+                if (!IsLaunching) SetStatus($"Opened {account.Username}");
+
+                return true;
+            }
+
+            Program.Logger.Error($"Failed to launch {account.Username}: {Result}");
+
+            string Error = Result.Contains("Session Expired") || Result.Contains("Authentication Ticket") ? "Signed out, add it again" : (Result.Contains("executable") ? "Roblox isn't installed" : "Couldn't open");
+
+            SetLaunchStatus(account, null, Error, Result);
+            if (!IsLaunching) SetStatus($"{account.Username}: {Error}", true);
+
+            return false;
+        }
+
+        #endregion
 
         private void ShowDetailsToolStripMenuItem_Click(object sender, EventArgs e)
         {
@@ -2135,8 +2410,9 @@ namespace RBX_Alt_Manager
 
         private void AccountsView_Scroll(object sender, ScrollEventArgs e)
         {
-            if (PresenceCancellationToken != null || !General.Get<bool>("ShowPresence"))
-                PresenceCancellationToken.Cancel();
+            PresenceCancellationToken?.Cancel();
+
+            if (!General.Get<bool>("ShowPresence")) return;
 
             PresenceCancellationToken = new CancellationTokenSource();
             var Token = PresenceCancellationToken.Token;

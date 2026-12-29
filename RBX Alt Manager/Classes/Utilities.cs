@@ -178,6 +178,8 @@ public static Color Lerp(this Color s, Color t, float k)
     }
 
     // probably not the best way to do it but it works so whatever
+    private static readonly FontFamily UIFont = FontFamily.Families.FirstOrDefault(Family => Family.Name == "Segoe UI") ?? SystemFonts.DefaultFont.FontFamily;
+
     public static void Rescale(this Control control, bool UseControlFont = false)
     {
         if (control.Tag is string Tag && Tag == "NoScaling") return;
@@ -188,7 +190,7 @@ public static Color Lerp(this Color s, Color t, float k)
 
             if (UseControlFont) font = control?.Font;
 
-            control.Font = new Font(font.FontFamily.Name, font.SizeInPoints * Program.Scale);
+            control.Font = new Font(control is FastColoredTextBoxNS.FastColoredTextBox ? control.Font.FontFamily : UIFont, font.SizeInPoints * Program.Scale, font.Style);
         }
 
         if (control is Button btn && btn.Image != null)
@@ -205,6 +207,8 @@ public static Color Lerp(this Color s, Color t, float k)
 
     public static void Rescale(this Form form)
     {
+        form.Font = new Font(UIFont, 9f); // Forms scale their layout to fit the font
+
         form.MaximumSize = new Size((int)(form.MaximumSize.Width * Program.Scale), (int)(form.MaximumSize.Height * Program.Scale));
         form.Scale(new SizeF(Program.Scale, Program.Scale));
 
@@ -212,9 +216,11 @@ public static Color Lerp(this Color s, Color t, float k)
         {
             foreach (Control control in controls)
             {
+                control.SuspendLayout();
                 control.Rescale(control is ObjectListView || (control.Tag is string Tag && Tag == "UseControlFont"));
 
                 RescaleControls(control.Controls);
+                control.ResumeLayout(true);
             }
         }
 
@@ -268,58 +274,7 @@ public static Color Lerp(this Color s, Color t, float k)
         return DR != null ? DR == TaskDialogResult.Yes : MessageBox.Show($"{Instruction}\n{Text}", Caption, MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes;
     }
 
-    public static void ApplyTheme(this Control.ControlCollection Controls)
-    {
-        foreach (Control control in Controls)
-        {
-            if (control is PictureBox)
-            {
-                control.BackColor = Color.Transparent;
-                if (ThemeEditor.LightImages && control.GetLuminance(out float L) && L < 0.3) control.ColorImage(255, 255, 255);
-            }
-            else if (control is Button || control is CheckBox)
-            {
-                if (control is Button)
-                {
-                    if (ThemeEditor.LightImages && control.GetLuminance(out float L) && L < 0.3)
-                        control.ColorImage(255, 255, 255);
 
-                    Button b = control as Button;
-                    b.FlatStyle = ThemeEditor.ButtonStyle;
-                    b.FlatAppearance.BorderColor = ThemeEditor.ButtonsBorder;
-                }
-
-                if (!(control is CheckBox)) control.BackColor = ThemeEditor.ButtonsBackground;
-                control.ForeColor = ThemeEditor.ButtonsForeground;
-            }
-            else if (control is TextBox || control is RichTextBox)
-            {
-                if (control is BorderedTextBox)
-                {
-                    BorderedTextBox b = control as BorderedTextBox;
-                    b.BorderColor = ThemeEditor.TextBoxesBorder;
-                }
-
-                if (control is BorderedRichTextBox)
-                {
-                    BorderedRichTextBox b = control as BorderedRichTextBox;
-                    b.BorderColor = ThemeEditor.TextBoxesBorder;
-                }
-
-                control.BackColor = ThemeEditor.TextBoxesBackground;
-                control.ForeColor = ThemeEditor.TextBoxesForeground;
-            }
-            else if (control is Label)
-            {
-                control.BackColor = ThemeEditor.LabelTransparent ? Color.Transparent : ThemeEditor.LabelBackground;
-                control.ForeColor = ThemeEditor.LabelForeground;
-            }
-            else if (control is ProgressBar)
-                control.BackColor = ThemeEditor.LabelBackground;
-            else if (control is Panel)
-                control.Controls.ApplyTheme();
-        }
-    }
 
     public static Color DarkenOrBrighten(this Color color, float Percent) => color.GetBrightness() < 0.5 ? ControlPaint.Light(color, Percent) : ControlPaint.Dark(color, Percent);
 

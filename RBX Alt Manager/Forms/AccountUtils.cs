@@ -1,4 +1,5 @@
-﻿using RBX_Alt_Manager.Forms;
+﻿using RBX_Alt_Manager.Classes;
+using RBX_Alt_Manager.Forms;
 using System;
 using System.Drawing;
 using System.Windows.Forms;
@@ -15,55 +16,21 @@ namespace RBX_Alt_Manager
 
             InitializeComponent();
             this.Rescale();
+
+            Skin.SetPlaceholder(textBox3, "New email");
+            Skin.SetPlaceholder(textBox5, "Pin");
+            Skin.SetPlaceholder(DisplayName, "New display name");
         }
 
-        public void ApplyTheme()
+        public void ApplyTheme() => Skin.Apply(this);
+
+        /// <summary>
+        /// Everything in this window changes the account that's selected in the main window, which can change while this is open.
+        /// </summary>
+        public void ShowAccount(Account account)
         {
-            BackColor = ThemeEditor.FormsBackground;
-            ForeColor = ThemeEditor.FormsForeground;
-
-            foreach (Control control in this.Controls)
-            {
-                if (control is Button || control is CheckBox)
-                {
-                    if (control is Button)
-                    {
-                        Button b = control as Button;
-                        b.FlatStyle = ThemeEditor.ButtonStyle;
-                        b.FlatAppearance.BorderColor = ThemeEditor.ButtonsBorder;
-                    }
-
-                    if (!(control is CheckBox)) control.BackColor = ThemeEditor.ButtonsBackground;
-                    control.ForeColor = ThemeEditor.ButtonsForeground;
-                }
-                else if (control is TextBox || control is RichTextBox)
-                {
-                    if (control is Classes.BorderedTextBox)
-                    {
-                        Classes.BorderedTextBox b = control as Classes.BorderedTextBox;
-                        b.BorderColor = ThemeEditor.TextBoxesBorder;
-                    }
-
-                    if (control is Classes.BorderedRichTextBox)
-                    {
-                        Classes.BorderedRichTextBox b = control as Classes.BorderedRichTextBox;
-                        b.BorderColor = ThemeEditor.TextBoxesBorder;
-                    }
-
-                    control.BackColor = ThemeEditor.TextBoxesBackground;
-                    control.ForeColor = ThemeEditor.TextBoxesForeground;
-                }
-                else if (control is Label)
-                {
-                    control.BackColor = ThemeEditor.LabelTransparent ? Color.Transparent : ThemeEditor.LabelBackground;
-                    control.ForeColor = ThemeEditor.LabelForeground;
-                }
-                else if (control is ListBox)
-                {
-                    control.BackColor = ThemeEditor.ButtonsBackground;
-                    control.ForeColor = ThemeEditor.ButtonsForeground;
-                }
-            }
+            Text = account == null ? "Account Utilities" : $"Account Utilities - {account.Username}";
+            label3.Text = account == null ? "Select an account in\nthe main window first" : $"You're editing\n{account.Username}";
         }
 
         private void AccountUtils_FormClosing(object sender, FormClosingEventArgs e)

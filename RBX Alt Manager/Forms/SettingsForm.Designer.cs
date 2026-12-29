@@ -432,7 +432,6 @@ namespace RBX_Alt_Manager.Forms
             this.DevSettingsLayoutPanel.Controls.Add(this.AllowGACB);
             this.DevSettingsLayoutPanel.Controls.Add(this.AllowLACB);
             this.DevSettingsLayoutPanel.Controls.Add(this.AllowAECB);
-            this.DevSettingsLayoutPanel.Controls.Add(this.DisableImagesCB);
             this.DevSettingsLayoutPanel.Controls.Add(this.AllowExternalConnectionsCB);
             this.DevSettingsLayoutPanel.Controls.Add(this.WSPWLabel);
             this.DevSettingsLayoutPanel.Controls.Add(this.PasswordTextBox);
@@ -567,12 +566,12 @@ namespace RBX_Alt_Manager.Forms
             // DisableImagesCB
             // 
             this.DisableImagesCB.AutoSize = true;
-            this.DevSettingsLayoutPanel.SetFlowBreak(this.DisableImagesCB, true);
+            this.MiscellaneousFlowPanel.SetFlowBreak(this.DisableImagesCB, true);
             this.DisableImagesCB.Location = new System.Drawing.Point(15, 176);
             this.DisableImagesCB.Name = "DisableImagesCB";
             this.DisableImagesCB.Size = new System.Drawing.Size(201, 17);
             this.DisableImagesCB.TabIndex = 18;
-            this.DisableImagesCB.Text = "Disable Image Loading [Less Ram %]";
+            this.DisableImagesCB.Text = "Disable Image Loading (uses less RAM)";
             this.DisableImagesCB.UseVisualStyleBackColor = true;
             this.DisableImagesCB.CheckedChanged += new System.EventHandler(this.DisableImagesCB_CheckedChanged);
             // 
@@ -614,6 +613,10 @@ namespace RBX_Alt_Manager.Forms
             this.PerformanceFlowPanel.Controls.Add(this.LimitFpsCB);
             this.PerformanceFlowPanel.Controls.Add(this.LimitFpsNum);
             this.PerformanceFlowPanel.Controls.Add(this.LowPriorityCB);
+            this.PerformanceFlowPanel.Controls.Add(this.UnlockFPSCB);
+            this.PerformanceFlowPanel.Controls.Add(this.FPSCapLabel);
+            this.PerformanceFlowPanel.Controls.Add(this.MaxFPSValue);
+            this.PerformanceFlowPanel.Controls.Add(this.OverrideWithCustomCB);
             this.PerformanceFlowPanel.Controls.Add(this.PerformanceStatusLabel);
             this.PerformanceFlowPanel.AutoScroll = true;
             this.PerformanceFlowPanel.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -804,10 +807,7 @@ namespace RBX_Alt_Manager.Forms
             this.MiscellaneousFlowPanel.Controls.Add(this.PresenceCB);
             this.MiscellaneousFlowPanel.Controls.Add(this.PresenceUpdateLabel);
             this.MiscellaneousFlowPanel.Controls.Add(this.PresenceUpdateRateNum);
-            this.MiscellaneousFlowPanel.Controls.Add(this.UnlockFPSCB);
-            this.MiscellaneousFlowPanel.Controls.Add(this.FPSCapLabel);
-            this.MiscellaneousFlowPanel.Controls.Add(this.MaxFPSValue);
-            this.MiscellaneousFlowPanel.Controls.Add(this.OverrideWithCustomCB);
+            this.MiscellaneousFlowPanel.Controls.Add(this.DisableImagesCB);
             this.MiscellaneousFlowPanel.Controls.Add(this.ForceUpdateButton);
             this.MiscellaneousFlowPanel.Dock = System.Windows.Forms.DockStyle.Fill;
             this.MiscellaneousFlowPanel.Location = new System.Drawing.Point(3, 3);
@@ -888,7 +888,7 @@ namespace RBX_Alt_Manager.Forms
             // 
             // MaxFPSValue
             // 
-            this.MiscellaneousFlowPanel.SetFlowBreak(this.MaxFPSValue, true);
+            this.PerformanceFlowPanel.SetFlowBreak(this.MaxFPSValue, true);
             this.MaxFPSValue.Location = new System.Drawing.Point(217, 36);
             this.MaxFPSValue.Margin = new System.Windows.Forms.Padding(3, 1, 3, 0);
             this.MaxFPSValue.Maximum = new decimal(new int[] {
@@ -914,6 +914,7 @@ namespace RBX_Alt_Manager.Forms
             // OverrideWithCustomCB
             // 
             this.OverrideWithCustomCB.AutoSize = true;
+            this.PerformanceFlowPanel.SetFlowBreak(this.OverrideWithCustomCB, true);
             this.OverrideWithCustomCB.Location = new System.Drawing.Point(15, 61);
             this.OverrideWithCustomCB.Margin = new System.Windows.Forms.Padding(3, 3, 60, 3);
             this.OverrideWithCustomCB.Name = "OverrideWithCustomCB";
@@ -943,9 +944,9 @@ namespace RBX_Alt_Manager.Forms
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(352, 416);
+            this.ClientSize = new System.Drawing.Size(352, 448);
             this.Controls.Add(this.SettingsTC);
-            this.MinimumSize = new System.Drawing.Size(368, 455);
+            this.MinimumSize = new System.Drawing.Size(368, 487);
             this.Name = "SettingsForm";
             this.ShowIcon = false;
             this.Text = "Settings";

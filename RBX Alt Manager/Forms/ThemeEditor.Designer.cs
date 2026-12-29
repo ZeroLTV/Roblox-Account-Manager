@@ -30,13 +30,15 @@
         {
             this.SetBG = new System.Windows.Forms.Button();
             this.SelectColor = new System.Windows.Forms.ColorDialog();
-            this.Selection = new System.Windows.Forms.ListBox();
+            this.Parts = new System.Windows.Forms.ListBox();
             this.SetFG = new System.Windows.Forms.Button();
             this.SetBorder = new System.Windows.Forms.Button();
             this.ChangeStyle = new System.Windows.Forms.Button();
             this.HideHeaders = new System.Windows.Forms.Button();
             this.ToggleDarkTopBar = new System.Windows.Forms.Button();
             this.ToggleTransparentBG = new System.Windows.Forms.Button();
+            this.DarkPreset = new System.Windows.Forms.Button();
+            this.LightPreset = new System.Windows.Forms.Button();
             this.SuspendLayout();
             // 
             // SetBG
@@ -51,23 +53,25 @@
             // 
             // Selection
             // 
-            this.Selection.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            this.Parts.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left)));
-            this.Selection.Font = new System.Drawing.Font("Microsoft Sans Serif", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.Selection.FormattingEnabled = true;
-            this.Selection.ItemHeight = 18;
-            this.Selection.Items.AddRange(new object[] {
+            this.Parts.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.Parts.FormattingEnabled = true;
+            this.Parts.ItemHeight = 18;
+            this.Parts.Items.AddRange(new object[] {
             "Accounts",
             "Buttons",
             "Forms",
             "Text Boxes",
-            "Labels"});
-            this.Selection.Location = new System.Drawing.Point(13, 13);
-            this.Selection.Name = "Selection";
-            this.Selection.Size = new System.Drawing.Size(120, 130);
-            this.Selection.TabIndex = 1;
-            this.Selection.Tag = "UseControlFont";
-            this.Selection.SelectedIndexChanged += new System.EventHandler(this.Selection_SelectedIndexChanged);
+            "Labels",
+            "Highlights",
+            "Selection"});
+            this.Parts.Location = new System.Drawing.Point(13, 13);
+            this.Parts.Name = "Parts";
+            this.Parts.Size = new System.Drawing.Size(120, 166);
+            this.Parts.TabIndex = 1;
+            this.Parts.Tag = "UseControlFont";
+            this.Parts.SelectedIndexChanged += new System.EventHandler(this.Selection_SelectedIndexChanged);
             // 
             // SetFG
             // 
@@ -134,19 +138,43 @@
             this.ToggleTransparentBG.Visible = false;
             this.ToggleTransparentBG.Click += new System.EventHandler(this.ToggleTransparentBG_Click);
             // 
+            // DarkPreset
+            // 
+            this.DarkPreset.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.DarkPreset.Location = new System.Drawing.Point(13, 187);
+            this.DarkPreset.Name = "DarkPreset";
+            this.DarkPreset.Size = new System.Drawing.Size(120, 23);
+            this.DarkPreset.TabIndex = 8;
+            this.DarkPreset.Text = "Use Dark Theme";
+            this.DarkPreset.UseVisualStyleBackColor = true;
+            this.DarkPreset.Click += new System.EventHandler(this.DarkPreset_Click);
+            // 
+            // LightPreset
+            // 
+            this.LightPreset.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.LightPreset.Location = new System.Drawing.Point(139, 187);
+            this.LightPreset.Name = "LightPreset";
+            this.LightPreset.Size = new System.Drawing.Size(108, 23);
+            this.LightPreset.TabIndex = 9;
+            this.LightPreset.Text = "Use Light Theme";
+            this.LightPreset.UseVisualStyleBackColor = true;
+            this.LightPreset.Click += new System.EventHandler(this.LightPreset_Click);
+            // 
             // ThemeEditor
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(259, 155);
+            this.ClientSize = new System.Drawing.Size(259, 222);
             this.Controls.Add(this.ToggleTransparentBG);
             this.Controls.Add(this.ToggleDarkTopBar);
             this.Controls.Add(this.HideHeaders);
             this.Controls.Add(this.ChangeStyle);
             this.Controls.Add(this.SetBorder);
             this.Controls.Add(this.SetFG);
-            this.Controls.Add(this.Selection);
+            this.Controls.Add(this.Parts);
             this.Controls.Add(this.SetBG);
+            this.Controls.Add(this.DarkPreset);
+            this.Controls.Add(this.LightPreset);
             this.MaximizeBox = false;
             this.MinimizeBox = false;
             this.Name = "ThemeEditor";
@@ -160,8 +188,10 @@
         #endregion
 
         private System.Windows.Forms.Button SetBG;
+        private System.Windows.Forms.Button DarkPreset;
+        private System.Windows.Forms.Button LightPreset;
         private System.Windows.Forms.ColorDialog SelectColor;
-        private System.Windows.Forms.ListBox Selection;
+        private System.Windows.Forms.ListBox Parts;
         private System.Windows.Forms.Button SetFG;
         private System.Windows.Forms.Button SetBorder;
         private System.Windows.Forms.Button ChangeStyle;

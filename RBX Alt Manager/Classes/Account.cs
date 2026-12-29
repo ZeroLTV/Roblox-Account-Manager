@@ -35,6 +35,9 @@ namespace RBX_Alt_Manager
         [JsonIgnore] public DateTime LastAppLaunch;
         [JsonIgnore] public string CSRFToken;
         [JsonIgnore] public UserPresence Presence;
+        [JsonIgnore] public string LaunchStatus; // Shown below the username in the account list
+        [JsonIgnore] public string LaunchError;
+        [JsonIgnore] public string LaunchErrorDetails;
 
         [DllImport("user32.dll", SetLastError = true)]
         static extern bool MoveWindow(IntPtr hWnd, int X, int Y, int nWidth, int nHeight, bool bRepaint);

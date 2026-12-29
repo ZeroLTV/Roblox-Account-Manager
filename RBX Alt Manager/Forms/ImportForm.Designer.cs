@@ -74,7 +74,7 @@
             this.Controls.Add(this.Accounts);
             this.Name = "ImportForm";
             this.ShowIcon = false;
-            this.Text = "ImportForm";
+            this.Text = "Import Accounts";
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.ImportForm_FormClosing);
             this.ResumeLayout(false);
             this.PerformLayout();

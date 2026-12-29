@@ -41,7 +41,7 @@
             this.TeleportCB.Name = "TeleportCB";
             this.TeleportCB.Size = new System.Drawing.Size(72, 17);
             this.TeleportCB.TabIndex = 0;
-            this.TeleportCB.Text = "isTeleport";
+            this.TeleportCB.Text = "Join as Teleport";
             this.TeleportCB.UseVisualStyleBackColor = true;
             this.TeleportCB.CheckedChanged += new System.EventHandler(this.TeleportCB_CheckedChanged);
             // 
@@ -86,7 +86,7 @@
             this.MinimumSize = new System.Drawing.Size(289, 221);
             this.Name = "ArgumentsForm";
             this.ShowIcon = false;
-            this.Text = "ArgumentsForm";
+            this.Text = "Launch Arguments";
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.ArgumentsForm_FormClosing);
             this.Load += new System.EventHandler(this.ArgumentsForm_Load);
             this.ResumeLayout(false);

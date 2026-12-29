@@ -1084,9 +1084,7 @@ namespace RBX_Alt_Manager
             this.SaveWindowPositionsCB.Size = new System.Drawing.Size(138, 17);
             this.SaveWindowPositionsCB.TabIndex = 16;
             this.SaveWindowPositionsCB.Text = "Save Window Positions";
-            this.OPITip.SetToolTip(this.SaveWindowPositionsCB, "Verifies that the closing signal is valid.\r\nThis was added because games can prin" +
-        "t anything to roblox\'s logs including the text RAM scans for to detect the beta " +
-        "app.");
+            this.OPITip.SetToolTip(this.SaveWindowPositionsCB, "Remembers where each account's Roblox window was and moves it back there the next time it's launched");
             this.SaveWindowPositionsCB.UseVisualStyleBackColor = true;
             this.SaveWindowPositionsCB.CheckedChanged += new System.EventHandler(this.SaveWindowPositionsCB_CheckedChanged);
             // 

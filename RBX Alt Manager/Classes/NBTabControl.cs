@@ -3,6 +3,7 @@ using System.ComponentModel;
 using System.Drawing;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
+using RBX_Alt_Manager.Forms;
 
 namespace RBX_Alt_Manager.Classes
 {
@@ -20,6 +21,8 @@ namespace RBX_Alt_Manager.Classes
             InitializeComponent();
 
             SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.DoubleBuffer | ControlStyles.ResizeRedraw | ControlStyles.UserPaint, true);
+
+            Padding = new Point(8, 5);
         }
 
         /// <summary> 
@@ -120,71 +123,33 @@ namespace RBX_Alt_Manager.Classes
             base.OnPaint(e);
 
             e.Graphics.Clear(BackColor);
-            Rectangle r = ClientRectangle;
 
             if (TabCount <= 0) return;
 
-            StringFormat sf = new StringFormat();
-            sf.Alignment = StringAlignment.Center;
-            sf.LineAlignment = StringAlignment.Center;
-            r = SelectedTab.Bounds;
-                // new Rectangle(SelectedTab.Bounds.X, SelectedTab.Bounds.Y, (int)(SelectedTab.Bounds.Width * Program.Scale), (int)(SelectedTab.Bounds.Height * Program.Scale));
+            for (int index = 0; index < TabCount; index++)
+                PaintTabButton(index, e.Graphics);
 
-            r.Inflate(3, 3);
+            using (Pen Line = new Pen(ThemeEditor.ButtonsBorder))
+            {
+                int Y = GetTabRect(0).Bottom;
 
-            TabPage tp = TabPages[SelectedIndex];
-            SolidBrush PaintBrush = new SolidBrush(tp.BackColor);
-
-            e.Graphics.FillRectangle(PaintBrush, r);
-
-            Color br = PaintBrush.Color.GetBrightness() < 0.4 ? ControlPaint.Light(PaintBrush.Color, 0.7f) : ControlPaint.Dark(PaintBrush.Color, 0.7f);
-            ControlPaint.DrawBorder(e.Graphics, r,
-                br, 1, ButtonBorderStyle.Solid,
-                br, 1, ButtonBorderStyle.Solid,
-                br, 1, ButtonBorderStyle.Solid,
-                br, 1, ButtonBorderStyle.Solid);
-
-            for (int index = 0; index <= TabCount - 1; index++)
-                PaintTabButton(index, e, r, PaintBrush, sf);
-
-            PaintBrush.Dispose();
+                e.Graphics.DrawLine(Line, 0, Y, Width, Y);
+            }
         }
 
-        private void PaintTabButton(int index, PaintEventArgs e, Rectangle r, SolidBrush PaintBrush, StringFormat sf)
+        private void PaintTabButton(int index, Graphics g)
         {
-            TabPage tp = TabPages[index];
-            r = GetTabRect(index);
-            // r = new Rectangle((int)(r.X*Program.Scale), r.Y, (int)(r.Width * Program.Scale), (int)(r.Height * 1f));
+            Rectangle r = GetTabRect(index);
             bool isSelected = index == SelectedIndex;
-            ButtonBorderStyle bs = index == SelectedIndex ? ButtonBorderStyle.Solid : ButtonBorderStyle.Solid;
 
-            PaintBrush.Color = tp.BackColor;
-            e.Graphics.FillRectangle(PaintBrush, r);
+            TextRenderer.DrawText(g, TabPages[index].Text.Trim(), Font, r, isSelected ? ThemeEditor.FormsForeground : Skin.Muted, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis);
 
-            Color br = PaintBrush.Color.GetBrightness() < 0.4 ? ControlPaint.Light(PaintBrush.Color, isSelected ? 1f : 0.4f) : ControlPaint.Dark(PaintBrush.Color, isSelected ? 1f : 0.4f);
-            ControlPaint.DrawBorder(e.Graphics, r,
-                br, 1, bs,
-                br, 1, bs,
-                br, 1, bs,
-                br, 1, isSelected ? ButtonBorderStyle.None : bs);
-            PaintBrush.Color = tp.ForeColor;
+            if (!isSelected) return;
 
-            if (Alignment == TabAlignment.Left || Alignment == TabAlignment.Right)
-            {
-                float RotateAngle = 90;
-                if (Alignment == TabAlignment.Left) RotateAngle = 270;
-                PointF cp = new PointF(r.Left + (r.Width >> 1), r.Top + (r.Height >> 1));
-                e.Graphics.TranslateTransform(cp.X, cp.Y);
-                e.Graphics.RotateTransform(RotateAngle);
-                r = new Rectangle(-(r.Height >> 1), -(r.Width >> 1), r.Height, r.Width);
-            }
+            using (Brush Accent = new SolidBrush(ThemeEditor.Accent))
+                g.FillRectangle(Accent, r.Left + Skin.Scaled(4), r.Bottom - Skin.Scaled(2), r.Width - Skin.Scaled(8), Skin.Scaled(3));
 
-            if (tp.Enabled)
-                e.Graphics.DrawString(tp.Text, Font, PaintBrush, (RectangleF)r, sf);
-            else
-                ControlPaint.DrawStringDisabled(e.Graphics, tp.Text, Font, tp.BackColor, (RectangleF)r, sf);
-
-            e.Graphics.ResetTransform();
+            if (Focused && ShowFocusCues) ControlPaint.DrawFocusRectangle(g, Rectangle.Inflate(r, -Skin.Scaled(4), -Skin.Scaled(4)), ThemeEditor.FormsForeground, BackColor);
         }
 
         [Description("Occurs as a tab is being changed.")]

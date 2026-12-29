@@ -218,7 +218,7 @@ namespace RBX_Alt_Manager.Forms
             this.CommandText.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(122)))), ((int)(((byte)(122)))), ((int)(((byte)(122)))));
             this.CommandText.Location = new System.Drawing.Point(68, 83);
             this.CommandText.Name = "CommandText";
-            this.CommandText.Size = new System.Drawing.Size(153, 20);
+            this.CommandText.Size = new System.Drawing.Size(137, 20);
             this.CommandText.TabIndex = 7;
             this.CommandText.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.CommandText_KeyPress);
             this.CommandText.KeyUp += new System.Windows.Forms.KeyEventHandler(this.CommandText_KeyUp);
@@ -1062,7 +1062,7 @@ namespace RBX_Alt_Manager.Forms
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(593, 394);
+            this.ClientSize = new System.Drawing.Size(593, 520);
             this.Controls.Add(this.ACTabs);
             this.MinimumSize = new System.Drawing.Size(475, 200);
             this.Name = "AccountControl";

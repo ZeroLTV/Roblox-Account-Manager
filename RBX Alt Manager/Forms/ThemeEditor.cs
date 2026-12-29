@@ -1,4 +1,5 @@
-﻿using FastColoredTextBoxNS;
+﻿using RBX_Alt_Manager.Classes;
+using FastColoredTextBoxNS;
 using System;
 using System.Drawing;
 using System.IO;
@@ -31,6 +32,9 @@ namespace RBX_Alt_Manager.Forms
         public static bool LabelTransparent = true;
         
         public static bool LightImages = false;
+
+        public static Color Accent = Color.FromArgb(0xFF, 0xC9, 0x4A);
+        public static Color Selection = Color.FromArgb(0x35, 0x53, 0x8C);
         // public static bool UseNormalTabControls = false;
 
         public static string ToHexString(Color c) => $"#{c.R:X2}{c.G:X2}{c.B:X2}";
@@ -46,60 +50,22 @@ namespace RBX_Alt_Manager.Forms
             this.Rescale();
         }
 
-        public void ApplyTheme()
-        {
-            BackColor = FormsBackground;
-            ForeColor = FormsForeground;
-
-            foreach (Control control in this.Controls)
-            {
-                if (control is Button || control is CheckBox)
-                {
-                    if (control is Button)
-                    {
-                        Button b = control as Button;
-                        b.FlatStyle = ButtonStyle;
-                        b.FlatAppearance.BorderColor = ButtonsBorder;
-                    }
-
-                    if (!(control is CheckBox)) control.BackColor = ButtonsBackground;
-                    control.ForeColor = ButtonsForeground;
-                }
-                else if (control is TextBox || control is RichTextBox)
-                {
-                    if (control is Classes.BorderedTextBox)
-                    {
-                        Classes.BorderedTextBox b = control as Classes.BorderedTextBox;
-                        b.BorderColor = TextBoxesBorder;
-                    }
-
-                    if (control is Classes.BorderedRichTextBox)
-                    {
-                        Classes.BorderedRichTextBox b = control as Classes.BorderedRichTextBox;
-                        b.BorderColor = TextBoxesBorder;
-                    }
-
-                    control.BackColor = TextBoxesBackground;
-                    control.ForeColor = TextBoxesForeground;
-                }
-                else if (control is Label)
-                {
-                    control.BackColor = LabelTransparent ? Color.Transparent : LabelBackground;
-                    control.ForeColor = LabelForeground;
-                }
-                else if (control is ListBox)
-                {
-                    control.BackColor = ButtonsBackground;
-                    control.ForeColor = ButtonsForeground;
-                }
-            }
-        }
+        public void ApplyTheme() => Skin.Apply(this);
 
         public static void LoadTheme()
         {
             ThemeIni ??= File.Exists(Path.Combine(Environment.CurrentDirectory, "RAMTheme.ini")) ? new IniFile("RAMTheme.ini") : new IniFile();
 
             Theme = ThemeIni.Section(Assembly.GetExecutingAssembly().GetName().Name);
+
+            // Anyone who never changed the old default theme gets the new one, custom themes are kept
+            if (Theme.Get("AccountsBG") == "#1E1F28" && Theme.Get("ButtonsBG") == "#292929" && Theme.Get("FormsBG") == "#292929" && Theme.Get("TextBoxesBG") == "#3A3A3A")
+            {
+                UsePreset(true);
+                SaveTheme();
+
+                return;
+            }
 
             // bool.TryParse(Theme.Get("DisableCustomTabs"), out UseNormalTabControls);
 
@@ -127,8 +93,31 @@ namespace RBX_Alt_Manager.Forms
             if (Theme.Exists("LabelsFC")) LabelForeground = ColorTranslator.FromHtml(Theme.Get("LabelsFC")); else LabelForeground = TextBoxesForeground;
             if (Theme.Exists("LabelsTransparent") && bool.TryParse(Theme.Get("LabelsTransparent"), out bool bLabelTransparent)) LabelTransparent = bLabelTransparent;
 
+            if (Theme.Exists("AccentBG")) Accent = ColorTranslator.FromHtml(Theme.Get("AccentBG"));
+            else if (FormsBackground.GetBrightness() >= 0.5) Accent = Color.FromArgb(0x24, 0x47, 0x8F);
+
+            if (Theme.Exists("SelectionBG")) Selection = ColorTranslator.FromHtml(Theme.Get("SelectionBG"));
+            else if (AccountBackground.GetBrightness() >= 0.5) Selection = Color.FromArgb(0xD3, 0xE0, 0xFA);
+
             if (!Theme.Exists("LightImages")) Theme.Set("LightImages", FormsBackground.GetBrightness() < 0.5 ? "true" : "false");
             if (bool.TryParse(Theme.Get("LightImages"), out bool bLightImages)) LightImages = bLightImages;
+        }
+
+        public static void UsePreset(bool Dark)
+        {
+            Color Hex(string Value) => ColorTranslator.FromHtml(Value);
+
+            FormsBackground = Hex(Dark ? "#1C2536" : "#EDF1F8");
+            ButtonsBackground = Hex(Dark ? "#253148" : "#FFFFFF");
+            AccountBackground = TextBoxesBackground = Hex(Dark ? "#18202F" : "#FFFFFF");
+            LabelBackground = FormsBackground;
+            FormsForeground = ButtonsForeground = AccountForeground = TextBoxesForeground = LabelForeground = Hex(Dark ? "#F2F5FB" : "#18233A");
+            ButtonsBorder = TextBoxesBorder = Hex(Dark ? "#3A4966" : "#B4C0D6");
+            Accent = Hex(Dark ? "#FFC94A" : "#24478F");
+            Selection = Hex(Dark ? "#35538C" : "#D3E0FA");
+            ButtonStyle = FlatStyle.Popup;
+            LabelTransparent = true;
+            UseDarkTopBar = LightImages = Dark;
         }
 
         public static void SaveTheme()
@@ -158,13 +147,15 @@ namespace RBX_Alt_Manager.Forms
             Theme.Set("LabelsTransparent", LabelTransparent.ToString());
 
             Theme.Set("LightImages", LightImages.ToString());
+            Theme.Set("AccentBG", ToHexString(Accent));
+            Theme.Set("SelectionBG", ToHexString(Selection));
 
             ThemeIni.Save("RAMTheme.ini");
         }
 
         private void SetBG_Click(object sender, EventArgs e)
         {
-            string Selected = Selection.SelectedItem as string;
+            string Selected = Parts.SelectedItem as string;
 
             if (string.IsNullOrEmpty(Selected)) return;
 
@@ -192,6 +183,14 @@ namespace RBX_Alt_Manager.Forms
                     case "Labels":
                         LabelBackground = SelectColor.Color;
                         break;
+
+                    case "Highlights":
+                        Accent = SelectColor.Color;
+                        break;
+
+                    case "Selection":
+                        Selection = SelectColor.Color;
+                        break;
                 }
 
                 AccountManager.Instance.ApplyTheme();
@@ -201,7 +200,7 @@ namespace RBX_Alt_Manager.Forms
 
         private void SetFG_Click(object sender, EventArgs e)
         {
-            string Selected = Selection.SelectedItem as string;
+            string Selected = Parts.SelectedItem as string;
 
             if (string.IsNullOrEmpty(Selected)) return;
 
@@ -241,8 +240,19 @@ namespace RBX_Alt_Manager.Forms
             e.Cancel = true;
         }
 
+        private void DarkPreset_Click(object sender, EventArgs e) => ApplyPreset(true);
+        private void LightPreset_Click(object sender, EventArgs e) => ApplyPreset(false);
+
+        private void ApplyPreset(bool Dark)
+        {
+            UsePreset(Dark);
+            AccountManager.Instance.ApplyTheme();
+            SaveTheme();
+        }
+
         private void ShowControls(params Control[] controls)
         {
+            SetFG.Visible = !(Parts.SelectedItem is "Highlights") && !(Parts.SelectedItem is "Selection"); // Text on these is picked automatically
             SetBorder.Visible = false;
             ChangeStyle.Visible = false;
             HideHeaders.Visible = false;
@@ -255,7 +265,7 @@ namespace RBX_Alt_Manager.Forms
 
         private void Selection_SelectedIndexChanged(object sender, EventArgs e)
         {
-            string Selected = Selection.SelectedItem as string;
+            string Selected = Parts.SelectedItem as string;
 
             if (string.IsNullOrEmpty(Selected)) return;
 
@@ -275,7 +285,7 @@ namespace RBX_Alt_Manager.Forms
 
         private void SetBorder_Click(object sender, EventArgs e)
         {
-            string Selected = Selection.SelectedItem as string;
+            string Selected = Parts.SelectedItem as string;
 
             if (string.IsNullOrEmpty(Selected)) return;
 
@@ -321,8 +331,8 @@ namespace RBX_Alt_Manager.Forms
         private void ToggleDarkTopBar_Click(object sender, EventArgs e)
         {
             UseDarkTopBar = !UseDarkTopBar;
+            AccountManager.Instance.ApplyTheme();
             SaveTheme();
-            MessageBox.Show("This option requires RAM to be restarted.\nThis may not work on older versions of windows.\nEnabled: " + (UseDarkTopBar ? "True" : "false"), "Roblox Account Manager", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
     }
 }

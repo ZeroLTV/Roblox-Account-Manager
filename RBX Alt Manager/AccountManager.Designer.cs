@@ -82,6 +82,9 @@ namespace RBX_Alt_Manager
             this.joinGroupToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.SaveToAccount = new System.Windows.Forms.Button();
             this.SaveTooltip = new System.Windows.Forms.ToolTip(this.components);
+            this.SearchBox = new RBX_Alt_Manager.Classes.BorderedTextBox();
+            this.StatusLabel = new System.Windows.Forms.Label();
+            this.PasswordBackButton = new System.Windows.Forms.Button();
             this.ShuffleIcon = new System.Windows.Forms.PictureBox();
             this.DefaultEncryptionButton = new System.Windows.Forms.Button();
             this.PasswordEncryptionButton = new System.Windows.Forms.Button();
@@ -134,9 +137,9 @@ namespace RBX_Alt_Manager
             // 
             this.LabelJobID.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.LabelJobID.AutoSize = true;
-            this.LabelJobID.Location = new System.Drawing.Point(600, 27);
+            this.LabelJobID.Location = new System.Drawing.Point(701, 44);
             this.LabelJobID.Name = "LabelJobID";
-            this.LabelJobID.Size = new System.Drawing.Size(38, 13);
+            this.LabelJobID.Size = new System.Drawing.Size(38, 15);
             this.LabelJobID.TabIndex = 1000;
             this.LabelJobID.Text = "Job ID";
             this.SaveTooltip.SetToolTip(this.LabelJobID, "Job ID is a unique ID assigned to every roblox server.");
@@ -182,9 +185,9 @@ namespace RBX_Alt_Manager
             // Remove
             // 
             this.Remove.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.Remove.Location = new System.Drawing.Point(114, 266);
+            this.Remove.Location = new System.Drawing.Point(130, 412);
             this.Remove.Name = "Remove";
-            this.Remove.Size = new System.Drawing.Size(95, 23);
+            this.Remove.Size = new System.Drawing.Size(78, 28);
             this.Remove.TabIndex = 15;
             this.Remove.Text = "Remove";
             this.Remove.UseVisualStyleBackColor = true;
@@ -193,9 +196,9 @@ namespace RBX_Alt_Manager
             // JoinServer
             // 
             this.JoinServer.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.JoinServer.Location = new System.Drawing.Point(503, 67);
+            this.JoinServer.Location = new System.Drawing.Point(584, 98);
             this.JoinServer.Name = "JoinServer";
-            this.JoinServer.Size = new System.Drawing.Size(198, 23);
+            this.JoinServer.Size = new System.Drawing.Size(195, 36);
             this.JoinServer.TabIndex = 4;
             this.JoinServer.Text = "Join Server";
             this.JoinServer.UseVisualStyleBackColor = true;
@@ -203,10 +206,10 @@ namespace RBX_Alt_Manager
             // 
             // SetDescription
             // 
-            this.SetDescription.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.SetDescription.Location = new System.Drawing.Point(503, 236);
+            this.SetDescription.Anchor = ((System.Windows.Forms.AnchorStyles)(System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right));
+            this.SetDescription.Location = new System.Drawing.Point(584, 376);
             this.SetDescription.Name = "SetDescription";
-            this.SetDescription.Size = new System.Drawing.Size(133, 23);
+            this.SetDescription.Size = new System.Drawing.Size(139, 28);
             this.SetDescription.TabIndex = 12;
             this.SetDescription.Text = "Set Description";
             this.SetDescription.UseVisualStyleBackColor = true;
@@ -215,9 +218,9 @@ namespace RBX_Alt_Manager
             // SetAlias
             // 
             this.SetAlias.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.SetAlias.Location = new System.Drawing.Point(707, 122);
+            this.SetAlias.Location = new System.Drawing.Point(785, 200);
             this.SetAlias.Name = "SetAlias";
-            this.SetAlias.Size = new System.Drawing.Size(65, 23);
+            this.SetAlias.Size = new System.Drawing.Size(83, 28);
             this.SetAlias.TabIndex = 10;
             this.SetAlias.Text = "Set Alias";
             this.SetAlias.UseVisualStyleBackColor = true;
@@ -226,9 +229,9 @@ namespace RBX_Alt_Manager
             // Follow
             // 
             this.Follow.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.Follow.Location = new System.Drawing.Point(707, 96);
+            this.Follow.Location = new System.Drawing.Point(785, 164);
             this.Follow.Name = "Follow";
-            this.Follow.Size = new System.Drawing.Size(65, 23);
+            this.Follow.Size = new System.Drawing.Size(83, 28);
             this.Follow.TabIndex = 8;
             this.Follow.Text = "Follow";
             this.SaveTooltip.SetToolTip(this.Follow, "Follows a user into their game.");
@@ -248,9 +251,9 @@ namespace RBX_Alt_Manager
             // ServerList
             // 
             this.ServerList.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.ServerList.Location = new System.Drawing.Point(707, 67);
+            this.ServerList.Location = new System.Drawing.Point(785, 98);
             this.ServerList.Name = "ServerList";
-            this.ServerList.Size = new System.Drawing.Size(65, 23);
+            this.ServerList.Size = new System.Drawing.Size(83, 36);
             this.ServerList.TabIndex = 6;
             this.ServerList.Text = "Utilities";
             this.SaveTooltip.SetToolTip(this.ServerList, "Contains Server List, Games List, and Favorites List");
@@ -451,9 +454,9 @@ namespace RBX_Alt_Manager
             // 
             this.HideUsernamesCheckbox.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.HideUsernamesCheckbox.AutoSize = true;
-            this.HideUsernamesCheckbox.Location = new System.Drawing.Point(215, 270);
+            this.HideUsernamesCheckbox.Location = new System.Drawing.Point(218, 417);
             this.HideUsernamesCheckbox.Name = "HideUsernamesCheckbox";
-            this.HideUsernamesCheckbox.Size = new System.Drawing.Size(104, 17);
+            this.HideUsernamesCheckbox.Size = new System.Drawing.Size(118, 19);
             this.HideUsernamesCheckbox.TabIndex = 16;
             this.HideUsernamesCheckbox.Text = "Hide Usernames";
             this.HideUsernamesCheckbox.UseVisualStyleBackColor = true;
@@ -461,10 +464,10 @@ namespace RBX_Alt_Manager
             // 
             // BrowserButton
             // 
-            this.BrowserButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.BrowserButton.Location = new System.Drawing.Point(639, 236);
+            this.BrowserButton.Anchor = ((System.Windows.Forms.AnchorStyles)(System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right));
+            this.BrowserButton.Location = new System.Drawing.Point(729, 376);
             this.BrowserButton.Name = "BrowserButton";
-            this.BrowserButton.Size = new System.Drawing.Size(133, 23);
+            this.BrowserButton.Size = new System.Drawing.Size(139, 28);
             this.BrowserButton.TabIndex = 13;
             this.BrowserButton.Text = "Account Utilities";
             this.BrowserButton.UseVisualStyleBackColor = true;
@@ -473,9 +476,9 @@ namespace RBX_Alt_Manager
             // ArgumentsB
             // 
             this.ArgumentsB.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.ArgumentsB.Location = new System.Drawing.Point(691, 7);
+            this.ArgumentsB.Location = new System.Drawing.Point(806, 12);
             this.ArgumentsB.Name = "ArgumentsB";
-            this.ArgumentsB.Size = new System.Drawing.Size(23, 23);
+            this.ArgumentsB.Size = new System.Drawing.Size(28, 28);
             this.ArgumentsB.TabIndex = 5;
             this.ArgumentsB.Text = "A";
             this.ArgumentsB.UseVisualStyleBackColor = true;
@@ -485,10 +488,13 @@ namespace RBX_Alt_Manager
             // CurrentPlace
             // 
             this.CurrentPlace.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.CurrentPlace.AutoSize = true;
-            this.CurrentPlace.Location = new System.Drawing.Point(504, 12);
+            this.CurrentPlace.AutoEllipsis = true;
+            this.CurrentPlace.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+            this.CurrentPlace.Tag = "UseControlFont";
+            this.CurrentPlace.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.CurrentPlace.Location = new System.Drawing.Point(583, 12);
             this.CurrentPlace.Name = "CurrentPlace";
-            this.CurrentPlace.Size = new System.Drawing.Size(71, 13);
+            this.CurrentPlace.Size = new System.Drawing.Size(220, 26);
             this.CurrentPlace.TabIndex = 1000;
             this.CurrentPlace.Text = "Current Place";
             // 
@@ -496,9 +502,9 @@ namespace RBX_Alt_Manager
             // 
             this.LabelPlaceID.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.LabelPlaceID.AutoSize = true;
-            this.LabelPlaceID.Location = new System.Drawing.Point(504, 27);
+            this.LabelPlaceID.Location = new System.Drawing.Point(583, 44);
             this.LabelPlaceID.Name = "LabelPlaceID";
-            this.LabelPlaceID.Size = new System.Drawing.Size(48, 13);
+            this.LabelPlaceID.Size = new System.Drawing.Size(49, 15);
             this.LabelPlaceID.TabIndex = 1000;
             this.LabelPlaceID.Text = "Place ID";
             // 
@@ -511,9 +517,9 @@ namespace RBX_Alt_Manager
             // 
             this.JoinDiscord.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.JoinDiscord.Image = global::RBX_Alt_Manager.Properties.Resources.disc;
-            this.JoinDiscord.Location = new System.Drawing.Point(474, 266);
+            this.JoinDiscord.Location = new System.Drawing.Point(508, 412);
             this.JoinDiscord.Name = "JoinDiscord";
-            this.JoinDiscord.Size = new System.Drawing.Size(23, 23);
+            this.JoinDiscord.Size = new System.Drawing.Size(28, 28);
             this.JoinDiscord.TabIndex = 19;
             this.JoinDiscord.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
             this.JoinDiscord.UseVisualStyleBackColor = true;
@@ -555,9 +561,9 @@ namespace RBX_Alt_Manager
             this.SaveToAccount.FlatAppearance.BorderSize = 0;
             this.SaveToAccount.Image = ((System.Drawing.Image)(resources.GetObject("SaveToAccount.Image")));
             this.SaveToAccount.ImageAlign = System.Drawing.ContentAlignment.BottomRight;
-            this.SaveToAccount.Location = new System.Drawing.Point(750, 42);
+            this.SaveToAccount.Location = new System.Drawing.Point(840, 62);
             this.SaveToAccount.Name = "SaveToAccount";
-            this.SaveToAccount.Size = new System.Drawing.Size(22, 22);
+            this.SaveToAccount.Size = new System.Drawing.Size(28, 28);
             this.SaveToAccount.TabIndex = 3;
             this.SaveTooltip.SetToolTip(this.SaveToAccount, "Saves the PlaceId + JobId to the selected account\r\nTo remove, clear out the text " +
         "boxes on the left and click Save");
@@ -573,9 +579,9 @@ namespace RBX_Alt_Manager
             this.ShuffleIcon.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.ShuffleIcon.BackColor = System.Drawing.Color.Transparent;
             this.ShuffleIcon.Image = global::RBX_Alt_Manager.Properties.Resources.ShuffleIcon;
-            this.ShuffleIcon.Location = new System.Drawing.Point(583, 45);
+            this.ShuffleIcon.Location = new System.Drawing.Point(743, 43);
             this.ShuffleIcon.Name = "ShuffleIcon";
-            this.ShuffleIcon.Size = new System.Drawing.Size(18, 16);
+            this.ShuffleIcon.Size = new System.Drawing.Size(17, 17);
             this.ShuffleIcon.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.ShuffleIcon.TabIndex = 1004;
             this.ShuffleIcon.TabStop = false;
@@ -589,7 +595,7 @@ namespace RBX_Alt_Manager
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.DefaultEncryptionButton.Cursor = System.Windows.Forms.Cursors.Help;
-            this.DefaultEncryptionButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.DefaultEncryptionButton.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.DefaultEncryptionButton.Location = new System.Drawing.Point(3, 59);
             this.DefaultEncryptionButton.Name = "DefaultEncryptionButton";
             this.DefaultEncryptionButton.Size = new System.Drawing.Size(474, 50);
@@ -607,7 +613,7 @@ namespace RBX_Alt_Manager
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.PasswordEncryptionButton.Cursor = System.Windows.Forms.Cursors.Help;
-            this.PasswordEncryptionButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.PasswordEncryptionButton.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.PasswordEncryptionButton.Location = new System.Drawing.Point(3, 115);
             this.PasswordEncryptionButton.Name = "PasswordEncryptionButton";
             this.PasswordEncryptionButton.Size = new System.Drawing.Size(474, 51);
@@ -624,9 +630,10 @@ namespace RBX_Alt_Manager
             // 
             this.JobID.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.JobID.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(122)))), ((int)(((byte)(122)))), ((int)(((byte)(122)))));
-            this.JobID.Location = new System.Drawing.Point(602, 43);
+            this.JobID.Location = new System.Drawing.Point(702, 62);
+            this.JobID.AutoSize = false;
             this.JobID.Name = "JobID";
-            this.JobID.Size = new System.Drawing.Size(143, 20);
+            this.JobID.Size = new System.Drawing.Size(132, 28);
             this.JobID.TabIndex = 2;
             this.SaveTooltip.SetToolTip(this.JobID, "Job ID is a unique ID assigned to every roblox server.\r\nYou may also put a Privat" +
         "e Server link in this box to join it.");
@@ -634,13 +641,13 @@ namespace RBX_Alt_Manager
             // 
             // DonateButton
             // 
-            this.DonateButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.DonateButton.Anchor = ((System.Windows.Forms.AnchorStyles)(System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left));
             this.DonateButton.FlatAppearance.BorderSize = 0;
             this.DonateButton.Image = global::RBX_Alt_Manager.Properties.Resources.donation;
             this.DonateButton.ImageAlign = System.Drawing.ContentAlignment.BottomRight;
-            this.DonateButton.Location = new System.Drawing.Point(750, 6);
+            this.DonateButton.Location = new System.Drawing.Point(544, 412);
             this.DonateButton.Name = "DonateButton";
-            this.DonateButton.Size = new System.Drawing.Size(24, 24);
+            this.DonateButton.Size = new System.Drawing.Size(28, 28);
             this.DonateButton.TabIndex = 1001;
             this.DonateButton.UseVisualStyleBackColor = true;
             this.DonateButton.Click += new System.EventHandler(this.DonateButton_Click);
@@ -664,16 +671,18 @@ namespace RBX_Alt_Manager
             this.Group});
             this.AccountsView.ContextMenuStrip = this.AccountsStrip;
             this.AccountsView.Cursor = System.Windows.Forms.Cursors.Default;
-            this.AccountsView.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.75F);
+            this.AccountsView.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.AccountsView.RowHeight = 38;
+            this.AccountsView.UseFiltering = true;
             this.AccountsView.FullRowSelect = true;
             this.AccountsView.HeaderStyle = System.Windows.Forms.ColumnHeaderStyle.Nonclickable;
             this.AccountsView.HideSelection = false;
             this.AccountsView.IsSimpleDragSource = true;
             this.AccountsView.IsSimpleDropSink = true;
-            this.AccountsView.Location = new System.Drawing.Point(13, 13);
+            this.AccountsView.Location = new System.Drawing.Point(12, 48);
             this.AccountsView.Name = "AccountsView";
             this.AccountsView.ShowSortIndicators = false;
-            this.AccountsView.Size = new System.Drawing.Size(485, 246);
+            this.AccountsView.Size = new System.Drawing.Size(560, 356);
             this.AccountsView.SortGroupItemsByPrimaryColumn = false;
             this.AccountsView.TabIndex = 20;
             this.AccountsView.UseCompatibleStateImageBehavior = false;
@@ -689,7 +698,7 @@ namespace RBX_Alt_Manager
             this.Username.IsEditable = false;
             this.Username.Sortable = false;
             this.Username.Text = "Username";
-            this.Username.Width = 130;
+            this.Username.Width = 210;
             // 
             // AccountAlias
             // 
@@ -701,6 +710,7 @@ namespace RBX_Alt_Manager
             // 
             this.Description.AspectName = "Description";
             this.Description.Text = "Description";
+            this.Description.FillsFreeSpace = true;
             this.Description.Width = 200;
             // 
             // Group
@@ -721,10 +731,10 @@ namespace RBX_Alt_Manager
             // 
             // EditTheme
             // 
-            this.EditTheme.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.EditTheme.Location = new System.Drawing.Point(503, 266);
+            this.EditTheme.Anchor = ((System.Windows.Forms.AnchorStyles)(System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right));
+            this.EditTheme.Location = new System.Drawing.Point(584, 412);
             this.EditTheme.Name = "EditTheme";
-            this.EditTheme.Size = new System.Drawing.Size(133, 23);
+            this.EditTheme.Size = new System.Drawing.Size(139, 28);
             this.EditTheme.TabIndex = 13;
             this.EditTheme.Text = "Edit Theme";
             this.EditTheme.UseVisualStyleBackColor = true;
@@ -732,10 +742,10 @@ namespace RBX_Alt_Manager
             // 
             // LaunchNexus
             // 
-            this.LaunchNexus.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.LaunchNexus.Location = new System.Drawing.Point(639, 266);
+            this.LaunchNexus.Anchor = ((System.Windows.Forms.AnchorStyles)(System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right));
+            this.LaunchNexus.Location = new System.Drawing.Point(729, 412);
             this.LaunchNexus.Name = "LaunchNexus";
-            this.LaunchNexus.Size = new System.Drawing.Size(133, 23);
+            this.LaunchNexus.Size = new System.Drawing.Size(139, 28);
             this.LaunchNexus.TabIndex = 14;
             this.LaunchNexus.Text = "Account Control";
             this.LaunchNexus.UseVisualStyleBackColor = true;
@@ -747,9 +757,9 @@ namespace RBX_Alt_Manager
             this.ConfigButton.FlatAppearance.BorderSize = 0;
             this.ConfigButton.Image = global::RBX_Alt_Manager.Properties.Resources.configIcon;
             this.ConfigButton.ImageAlign = System.Drawing.ContentAlignment.BottomRight;
-            this.ConfigButton.Location = new System.Drawing.Point(720, 6);
+            this.ConfigButton.Location = new System.Drawing.Point(840, 12);
             this.ConfigButton.Name = "ConfigButton";
-            this.ConfigButton.Size = new System.Drawing.Size(24, 24);
+            this.ConfigButton.Size = new System.Drawing.Size(28, 28);
             this.ConfigButton.TabIndex = 1002;
             this.ConfigButton.UseVisualStyleBackColor = true;
             this.ConfigButton.Click += new System.EventHandler(this.ConfigButton_Click);
@@ -759,9 +769,9 @@ namespace RBX_Alt_Manager
             this.HistoryIcon.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.HistoryIcon.BackColor = System.Drawing.Color.Transparent;
             this.HistoryIcon.Image = global::RBX_Alt_Manager.Properties.Resources.icons8_history_32;
-            this.HistoryIcon.Location = new System.Drawing.Point(583, 27);
+            this.HistoryIcon.Location = new System.Drawing.Point(636, 43);
             this.HistoryIcon.Name = "HistoryIcon";
-            this.HistoryIcon.Size = new System.Drawing.Size(16, 16);
+            this.HistoryIcon.Size = new System.Drawing.Size(17, 17);
             this.HistoryIcon.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.HistoryIcon.TabIndex = 1003;
             this.HistoryIcon.TabStop = false;
@@ -774,7 +784,7 @@ namespace RBX_Alt_Manager
             this.PasswordPanel.Controls.Add(this.EncryptionSelectionPanel);
             this.PasswordPanel.Location = new System.Drawing.Point(1200, 0);
             this.PasswordPanel.Name = "PasswordPanel";
-            this.PasswordPanel.Size = new System.Drawing.Size(784, 301);
+            this.PasswordPanel.Size = new System.Drawing.Size(880, 452);
             this.PasswordPanel.TabIndex = 1005;
             this.PasswordPanel.Visible = false;
             this.PasswordPanel.VisibleChanged += new System.EventHandler(this.PasswordPanel_VisibleChanged);
@@ -789,7 +799,7 @@ namespace RBX_Alt_Manager
             this.PasswordLayoutPanel.Controls.Add(this.PasswordTextBox, 0, 2);
             this.PasswordLayoutPanel.Controls.Add(this.AccessLabel, 0, 0);
             this.PasswordLayoutPanel.Controls.Add(this.PasswordRequiredLabel, 0, 1);
-            this.PasswordLayoutPanel.Location = new System.Drawing.Point(192, 85);
+            this.PasswordLayoutPanel.Location = new System.Drawing.Point(240, 140);
             this.PasswordLayoutPanel.Name = "PasswordLayoutPanel";
             this.PasswordLayoutPanel.RowCount = 4;
             this.PasswordLayoutPanel.RowStyles.Add(new System.Windows.Forms.RowStyle());
@@ -797,7 +807,7 @@ namespace RBX_Alt_Manager
             this.PasswordLayoutPanel.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 25F));
             this.PasswordLayoutPanel.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.PasswordLayoutPanel.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 20F));
-            this.PasswordLayoutPanel.Size = new System.Drawing.Size(400, 130);
+            this.PasswordLayoutPanel.Size = new System.Drawing.Size(400, 150);
             this.PasswordLayoutPanel.TabIndex = 5;
             // 
             // UnlockButton
@@ -805,7 +815,7 @@ namespace RBX_Alt_Manager
             this.UnlockButton.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.UnlockButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.UnlockButton.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.UnlockButton.Location = new System.Drawing.Point(3, 92);
             this.UnlockButton.Name = "UnlockButton";
             this.UnlockButton.Size = new System.Drawing.Size(394, 35);
@@ -833,7 +843,7 @@ namespace RBX_Alt_Manager
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.AccessLabel.AutoSize = true;
-            this.AccessLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.AccessLabel.Font = new System.Drawing.Font("Segoe UI", 14F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.AccessLabel.Location = new System.Drawing.Point(3, 0);
             this.AccessLabel.Name = "AccessLabel";
             this.AccessLabel.Size = new System.Drawing.Size(394, 25);
@@ -848,7 +858,7 @@ namespace RBX_Alt_Manager
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.PasswordRequiredLabel.AutoSize = true;
-            this.PasswordRequiredLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 13F);
+            this.PasswordRequiredLabel.Font = new System.Drawing.Font("Segoe UI", 12F);
             this.PasswordRequiredLabel.Location = new System.Drawing.Point(3, 25);
             this.PasswordRequiredLabel.Name = "PasswordRequiredLabel";
             this.PasswordRequiredLabel.Size = new System.Drawing.Size(394, 39);
@@ -863,16 +873,18 @@ namespace RBX_Alt_Manager
             | System.Windows.Forms.AnchorStyles.Right)));
             this.PasswordSelectionPanel.ColumnCount = 1;
             this.PasswordSelectionPanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.PasswordSelectionPanel.Controls.Add(this.PasswordBackButton, 0, 3);
             this.PasswordSelectionPanel.Controls.Add(this.SetPasswordButton, 0, 2);
             this.PasswordSelectionPanel.Controls.Add(this.PasswordSelectionTB, 0, 1);
             this.PasswordSelectionPanel.Controls.Add(this.Password2Label, 0, 0);
-            this.PasswordSelectionPanel.Location = new System.Drawing.Point(242, 80);
+            this.PasswordSelectionPanel.Location = new System.Drawing.Point(290, 140);
             this.PasswordSelectionPanel.Name = "PasswordSelectionPanel";
-            this.PasswordSelectionPanel.RowCount = 3;
+            this.PasswordSelectionPanel.RowCount = 4;
             this.PasswordSelectionPanel.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.PasswordSelectionPanel.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.PasswordSelectionPanel.RowStyles.Add(new System.Windows.Forms.RowStyle());
-            this.PasswordSelectionPanel.Size = new System.Drawing.Size(300, 88);
+            this.PasswordSelectionPanel.RowStyles.Add(new System.Windows.Forms.RowStyle());
+            this.PasswordSelectionPanel.Size = new System.Drawing.Size(300, 150);
             this.PasswordSelectionPanel.TabIndex = 6;
             // 
             // SetPasswordButton
@@ -881,7 +893,7 @@ namespace RBX_Alt_Manager
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.SetPasswordButton.Enabled = false;
-            this.SetPasswordButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.SetPasswordButton.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.SetPasswordButton.Location = new System.Drawing.Point(3, 51);
             this.SetPasswordButton.Name = "SetPasswordButton";
             this.SetPasswordButton.Size = new System.Drawing.Size(294, 34);
@@ -910,7 +922,7 @@ namespace RBX_Alt_Manager
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.Password2Label.AutoSize = true;
-            this.Password2Label.Font = new System.Drawing.Font("Microsoft Sans Serif", 13F);
+            this.Password2Label.Font = new System.Drawing.Font("Segoe UI", 12F);
             this.Password2Label.Location = new System.Drawing.Point(3, 0);
             this.Password2Label.Name = "Password2Label";
             this.Password2Label.Size = new System.Drawing.Size(294, 22);
@@ -928,13 +940,13 @@ namespace RBX_Alt_Manager
             this.EncryptionSelectionPanel.Controls.Add(this.PasswordEncryptionButton, 0, 2);
             this.EncryptionSelectionPanel.Controls.Add(this.EncSelectionLabel, 0, 0);
             this.EncryptionSelectionPanel.Controls.Add(this.DefaultEncryptionButton, 0, 1);
-            this.EncryptionSelectionPanel.Location = new System.Drawing.Point(152, 65);
+            this.EncryptionSelectionPanel.Location = new System.Drawing.Point(200, 120);
             this.EncryptionSelectionPanel.Name = "EncryptionSelectionPanel";
             this.EncryptionSelectionPanel.RowCount = 3;
             this.EncryptionSelectionPanel.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 33.33333F));
             this.EncryptionSelectionPanel.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 33.33333F));
             this.EncryptionSelectionPanel.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 33.33333F));
-            this.EncryptionSelectionPanel.Size = new System.Drawing.Size(480, 169);
+            this.EncryptionSelectionPanel.Size = new System.Drawing.Size(480, 190);
             this.EncryptionSelectionPanel.TabIndex = 6;
             this.EncryptionSelectionPanel.Visible = false;
             // 
@@ -944,7 +956,7 @@ namespace RBX_Alt_Manager
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.EncSelectionLabel.AutoSize = true;
-            this.EncSelectionLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 13F);
+            this.EncSelectionLabel.Font = new System.Drawing.Font("Segoe UI", 12F);
             this.EncSelectionLabel.Location = new System.Drawing.Point(3, 0);
             this.EncSelectionLabel.Name = "EncSelectionLabel";
             this.EncSelectionLabel.Size = new System.Drawing.Size(474, 56);
@@ -958,7 +970,7 @@ namespace RBX_Alt_Manager
             this.DownloadProgressBar.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.DownloadProgressBar.BackColor = System.Drawing.SystemColors.MenuText;
             this.DownloadProgressBar.Cursor = System.Windows.Forms.Cursors.Help;
-            this.DownloadProgressBar.Location = new System.Drawing.Point(13, 277);
+            this.DownloadProgressBar.Location = new System.Drawing.Point(12, 428);
             this.DownloadProgressBar.Name = "DownloadProgressBar";
             this.DownloadProgressBar.Size = new System.Drawing.Size(196, 11);
             this.DownloadProgressBar.Style = System.Windows.Forms.ProgressBarStyle.Continuous;
@@ -975,9 +987,9 @@ namespace RBX_Alt_Manager
             this.DLChromiumLabel.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.DLChromiumLabel.AutoSize = true;
             this.DLChromiumLabel.Cursor = System.Windows.Forms.Cursors.Help;
-            this.DLChromiumLabel.Location = new System.Drawing.Point(49, 261);
+            this.DLChromiumLabel.Location = new System.Drawing.Point(12, 408);
             this.DLChromiumLabel.Name = "DLChromiumLabel";
-            this.DLChromiumLabel.Size = new System.Drawing.Size(127, 13);
+            this.DLChromiumLabel.Size = new System.Drawing.Size(196, 15);
             this.DLChromiumLabel.TabIndex = 1006;
             this.DLChromiumLabel.Text = "Downloading Chromium...";
             this.DLChromiumLabel.Visible = false;
@@ -986,10 +998,10 @@ namespace RBX_Alt_Manager
             // Add
             // 
             this.Add.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.Add.Location = new System.Drawing.Point(13, 266);
+            this.Add.Location = new System.Drawing.Point(12, 412);
             this.Add.Menu = this.AddAccountsStrip;
             this.Add.Name = "Add";
-            this.Add.Size = new System.Drawing.Size(95, 23);
+            this.Add.Size = new System.Drawing.Size(112, 28);
             this.Add.TabIndex = 14;
             this.Add.Text = "Add Account";
             this.Add.UseVisualStyleBackColor = true;
@@ -998,10 +1010,10 @@ namespace RBX_Alt_Manager
             // OpenBrowser
             // 
             this.OpenBrowser.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.OpenBrowser.Location = new System.Drawing.Point(325, 266);
+            this.OpenBrowser.Location = new System.Drawing.Point(346, 412);
             this.OpenBrowser.Menu = this.OpenBrowserStrip;
             this.OpenBrowser.Name = "OpenBrowser";
-            this.OpenBrowser.Size = new System.Drawing.Size(143, 23);
+            this.OpenBrowser.Size = new System.Drawing.Size(154, 28);
             this.OpenBrowser.TabIndex = 18;
             this.OpenBrowser.Text = "Open Browser";
             this.OpenBrowser.UseVisualStyleBackColor = true;
@@ -1011,50 +1023,84 @@ namespace RBX_Alt_Manager
             // 
             this.UserID.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.UserID.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(122)))), ((int)(((byte)(122)))), ((int)(((byte)(122)))));
-            this.UserID.Location = new System.Drawing.Point(566, 98);
+            this.UserID.Location = new System.Drawing.Point(584, 164);
+            this.UserID.AutoSize = false;
             this.UserID.Name = "UserID";
-            this.UserID.Size = new System.Drawing.Size(135, 20);
+            this.UserID.Size = new System.Drawing.Size(195, 28);
             this.UserID.TabIndex = 7;
             // 
             // Alias
             // 
             this.Alias.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.Alias.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(122)))), ((int)(((byte)(122)))), ((int)(((byte)(122)))));
-            this.Alias.Location = new System.Drawing.Point(504, 124);
+            this.Alias.Location = new System.Drawing.Point(584, 200);
             this.Alias.MaxLength = 30;
+            this.Alias.AutoSize = false;
             this.Alias.Name = "Alias";
-            this.Alias.Size = new System.Drawing.Size(197, 20);
+            this.Alias.Size = new System.Drawing.Size(195, 28);
             this.Alias.TabIndex = 9;
-            this.Alias.Text = "Alias";
             // 
             // DescriptionBox
             // 
-            this.DescriptionBox.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.DescriptionBox.Anchor = ((System.Windows.Forms.AnchorStyles)(System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right));
             this.DescriptionBox.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(122)))), ((int)(((byte)(122)))), ((int)(((byte)(122)))));
-            this.DescriptionBox.Location = new System.Drawing.Point(504, 150);
+            this.DescriptionBox.Location = new System.Drawing.Point(584, 236);
             this.DescriptionBox.Name = "DescriptionBox";
-            this.DescriptionBox.Size = new System.Drawing.Size(268, 80);
+            this.DescriptionBox.Size = new System.Drawing.Size(284, 132);
             this.DescriptionBox.TabIndex = 11;
-            this.DescriptionBox.Text = "Description";
             // 
             // PlaceID
             // 
             this.PlaceID.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.PlaceID.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(122)))), ((int)(((byte)(122)))), ((int)(((byte)(122)))));
-            this.PlaceID.Location = new System.Drawing.Point(504, 43);
+            this.PlaceID.Location = new System.Drawing.Point(584, 62);
+            this.PlaceID.AutoSize = false;
             this.PlaceID.Name = "PlaceID";
-            this.PlaceID.Size = new System.Drawing.Size(78, 20);
+            this.PlaceID.Size = new System.Drawing.Size(111, 28);
             this.PlaceID.TabIndex = 1;
             this.PlaceID.Text = "5315046213";
             this.PlaceID.Click += new System.EventHandler(this.PlaceID_Click);
             this.PlaceID.TextChanged += new System.EventHandler(this.PlaceID_TextChanged);
             // 
+            // SearchBox
+            // 
+            this.SearchBox.Anchor = ((System.Windows.Forms.AnchorStyles)(System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right));
+            this.SearchBox.AutoSize = false;
+            this.SearchBox.Location = new System.Drawing.Point(12, 12);
+            this.SearchBox.Name = "SearchBox";
+            this.SearchBox.Size = new System.Drawing.Size(560, 28);
+            this.SearchBox.TabIndex = 21;
+            this.SearchBox.TextChanged += new System.EventHandler(this.SearchBox_TextChanged);
+            this.SearchBox.KeyDown += new System.Windows.Forms.KeyEventHandler(this.SearchBox_KeyDown);
+            // 
+            // StatusLabel
+            // 
+            this.StatusLabel.Anchor = ((System.Windows.Forms.AnchorStyles)(System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right));
+            this.StatusLabel.AutoEllipsis = true;
+            this.StatusLabel.Location = new System.Drawing.Point(583, 138);
+            this.StatusLabel.Name = "StatusLabel";
+            this.StatusLabel.Size = new System.Drawing.Size(285, 20);
+            this.StatusLabel.TabIndex = 1006;
+            this.StatusLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // PasswordBackButton
+            // 
+            this.PasswordBackButton.Anchor = ((System.Windows.Forms.AnchorStyles)(System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right));
+            this.PasswordBackButton.Margin = new System.Windows.Forms.Padding(3, 6, 3, 3);
+            this.PasswordBackButton.Name = "PasswordBackButton";
+            this.PasswordBackButton.Size = new System.Drawing.Size(294, 28);
+            this.PasswordBackButton.TabIndex = 4;
+            this.PasswordBackButton.Text = "Back";
+            this.PasswordBackButton.UseVisualStyleBackColor = true;
+            this.PasswordBackButton.Click += new System.EventHandler(this.PasswordBackButton_Click);
+            // 
             // AccountManager
             // 
             this.AllowDrop = true;
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(784, 301);
+            this.ClientSize = new System.Drawing.Size(880, 452);
+            this.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.Controls.Add(this.Remove);
             this.Controls.Add(this.Add);
             this.Controls.Add(this.DLChromiumLabel);
@@ -1072,7 +1118,6 @@ namespace RBX_Alt_Manager
             this.Controls.Add(this.BrowserButton);
             this.Controls.Add(this.HideUsernamesCheckbox);
             this.Controls.Add(this.ServerList);
-            this.Controls.Add(this.LabelUserID);
             this.Controls.Add(this.UserID);
             this.Controls.Add(this.Follow);
             this.Controls.Add(this.Alias);
@@ -1084,13 +1129,14 @@ namespace RBX_Alt_Manager
             this.Controls.Add(this.LabelPlaceID);
             this.Controls.Add(this.JobID);
             this.Controls.Add(this.PlaceID);
+            this.Controls.Add(this.SearchBox);
+            this.Controls.Add(this.StatusLabel);
             this.Controls.Add(this.AccountsView);
             this.Controls.Add(this.PasswordPanel);
             this.Controls.Add(this.DownloadProgressBar);
             this.HelpButton = true;
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
-            this.MaximizeBox = false;
-            this.MinimumSize = new System.Drawing.Size(800, 340);
+            this.MinimumSize = new System.Drawing.Size(896, 480);
             this.Name = "AccountManager";
             this.Text = "Roblox Account Manager";
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.AccountManager_FormClosing);
@@ -1200,6 +1246,9 @@ namespace RBX_Alt_Manager
         private System.Windows.Forms.ToolStripMenuItem quickLogInToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem customURLJSToolStripMenuItem;
         private System.Windows.Forms.ProgressBar DownloadProgressBar;
+        private RBX_Alt_Manager.Classes.BorderedTextBox SearchBox;
+        private System.Windows.Forms.Label StatusLabel;
+        private System.Windows.Forms.Button PasswordBackButton;
         private System.Windows.Forms.Label DLChromiumLabel;
     }
 }

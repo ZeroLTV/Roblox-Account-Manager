@@ -150,21 +150,23 @@
   </data>
   <data name="DefaultTheme" xml:space="preserve">
     <value>[Roblox Account Manager]
-AccountsBG=#1E1F28
-AccountsFG=#FFFFFF
-ButtonsBG=#292929
-ButtonsFG=#FFFFFF
-ButtonsBC=#282828
+AccountsBG=#18202F
+AccountsFG=#F2F5FB
+ButtonsBG=#253148
+ButtonsFG=#F2F5FB
+ButtonsBC=#3A4966
 ButtonStyle=Popup
-FormsBG=#292929
-FormsFG=#FFFFFF
+FormsBG=#1C2536
+FormsFG=#F2F5FB
 DarkTopBar=True
 LightImages=True
 LabelsTransparent=True
 ShowHeaders=True
-TextBoxesBG=#3A3A3A
-TextBoxesFG=#FFFFFF
-TextBoxesBC=#282828</value>
+TextBoxesBG=#18202F
+TextBoxesFG=#F2F5FB
+TextBoxesBC=#3A4966
+AccentBG=#FFC94A
+SelectionBG=#35538C</value>
   </data>
   <data name="ShuffleIcon" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\shuffle-crossing-arrows.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
