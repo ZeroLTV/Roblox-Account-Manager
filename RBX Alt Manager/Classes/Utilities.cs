@@ -7,6 +7,7 @@ using RBX_Alt_Manager.Classes;
 using RBX_Alt_Manager.Forms;
 using RestSharp;
 using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Drawing;
@@ -105,7 +106,32 @@ public static Color Lerp(this Color s, Color t, float k)
 
     public static double ToRobloxTick(this DateTime Date) => ((Date - Epoch).Ticks / TimeSpan.TicksPerSecond) + ((double)Date.Millisecond / 1000);
 
+    private static readonly ConcurrentDictionary<int, Tuple<DateTime, string>> CommandLines = new ConcurrentDictionary<int, Tuple<DateTime, string>>();
+
+    /// <summary>
+    /// A process' command line never changes but asking WMI for it is slow, and the watcher needs it for every client on each scan.
+    /// </summary>
     public static string GetCommandLine(this Process process)
+    {
+        DateTime StartTime;
+
+        try { StartTime = process.StartTime; } catch { return QueryCommandLine(process); } // No access to this process
+
+        if (CommandLines.TryGetValue(process.Id, out var Cached) && Cached.Item1 == StartTime) return Cached.Item2; // Process ids get reused, start times don't
+
+        string CommandLine = QueryCommandLine(process);
+
+        if (!string.IsNullOrEmpty(CommandLine))
+        {
+            if (CommandLines.Count > 500) CommandLines.Clear();
+
+            CommandLines[process.Id] = Tuple.Create(StartTime, CommandLine);
+        }
+
+        return CommandLine;
+    }
+
+    private static string QueryCommandLine(Process process)
     {
         using ManagementObjectSearcher searcher = new ManagementObjectSearcher("SELECT CommandLine FROM Win32_Process WHERE ProcessId = " + process.Id);
         using ManagementObjectCollection objects = searcher.Get();

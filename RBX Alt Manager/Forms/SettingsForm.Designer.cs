@@ -79,6 +79,22 @@ namespace RBX_Alt_Manager.Forms
             this.OverrideWithCustomCB = new System.Windows.Forms.CheckBox();
             this.CustomClientSettingsDialog = new System.Windows.Forms.OpenFileDialog();
             this.ForceUpdateButton = new System.Windows.Forms.Button();
+            this.PerformanceTab = new System.Windows.Forms.TabPage();
+            this.PerformanceFlowPanel = new System.Windows.Forms.FlowLayoutPanel();
+            this.PresetLabel = new System.Windows.Forms.Label();
+            this.PresetCombo = new System.Windows.Forms.ComboBox();
+            this.PresetInfoLabel = new System.Windows.Forms.Label();
+            this.LowQualityCB = new System.Windows.Forms.CheckBox();
+            this.LowTexturesCB = new System.Windows.Forms.CheckBox();
+            this.FreezeLightingCB = new System.Windows.Forms.CheckBox();
+            this.NoGrassCB = new System.Windows.Forms.CheckBox();
+            this.GraySkyCB = new System.Windows.Forms.CheckBox();
+            this.SimpleModelsCB = new System.Windows.Forms.CheckBox();
+            this.SmallWindowCB = new System.Windows.Forms.CheckBox();
+            this.LowPriorityCB = new System.Windows.Forms.CheckBox();
+            this.LimitFpsCB = new System.Windows.Forms.CheckBox();
+            this.LimitFpsNum = new System.Windows.Forms.NumericUpDown();
+            this.PerformanceStatusLabel = new System.Windows.Forms.Label();
             this.SettingsLayoutPanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.LaunchDelayNumber)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.MaxRecentGamesNumber)).BeginInit();
@@ -91,6 +107,9 @@ namespace RBX_Alt_Manager.Forms
             this.MiscellaneousFlowPanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.PresenceUpdateRateNum)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.MaxFPSValue)).BeginInit();
+            this.PerformanceTab.SuspendLayout();
+            this.PerformanceFlowPanel.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.LimitFpsNum)).BeginInit();
             this.SuspendLayout();
             // 
             // SettingsLayoutPanel
@@ -370,6 +389,7 @@ namespace RBX_Alt_Manager.Forms
             // 
             this.SettingsTC.Controls.Add(this.GeneralTab);
             this.SettingsTC.Controls.Add(this.DeveloperTab);
+            this.SettingsTC.Controls.Add(this.PerformanceTab);
             this.SettingsTC.Controls.Add(this.MiscellaneousTab);
             this.SettingsTC.Dock = System.Windows.Forms.DockStyle.Fill;
             this.SettingsTC.Location = new System.Drawing.Point(0, 0);
@@ -568,6 +588,206 @@ namespace RBX_Alt_Manager.Forms
             this.AllowExternalConnectionsCB.UseVisualStyleBackColor = true;
             this.AllowExternalConnectionsCB.CheckedChanged += new System.EventHandler(this.AllowExternalConnectionsCB_CheckedChanged);
             // 
+            // PerformanceTab
+            // 
+            this.PerformanceTab.Controls.Add(this.PerformanceFlowPanel);
+            this.PerformanceTab.Location = new System.Drawing.Point(4, 25);
+            this.PerformanceTab.Name = "PerformanceTab";
+            this.PerformanceTab.Padding = new System.Windows.Forms.Padding(3);
+            this.PerformanceTab.Size = new System.Drawing.Size(309, 340);
+            this.PerformanceTab.TabIndex = 3;
+            this.PerformanceTab.Text = "Performance";
+            this.PerformanceTab.UseVisualStyleBackColor = true;
+            // 
+            // PerformanceFlowPanel
+            // 
+            this.PerformanceFlowPanel.Controls.Add(this.PresetLabel);
+            this.PerformanceFlowPanel.Controls.Add(this.PresetCombo);
+            this.PerformanceFlowPanel.Controls.Add(this.PresetInfoLabel);
+            this.PerformanceFlowPanel.Controls.Add(this.LowQualityCB);
+            this.PerformanceFlowPanel.Controls.Add(this.LowTexturesCB);
+            this.PerformanceFlowPanel.Controls.Add(this.FreezeLightingCB);
+            this.PerformanceFlowPanel.Controls.Add(this.NoGrassCB);
+            this.PerformanceFlowPanel.Controls.Add(this.GraySkyCB);
+            this.PerformanceFlowPanel.Controls.Add(this.SimpleModelsCB);
+            this.PerformanceFlowPanel.Controls.Add(this.SmallWindowCB);
+            this.PerformanceFlowPanel.Controls.Add(this.LimitFpsCB);
+            this.PerformanceFlowPanel.Controls.Add(this.LimitFpsNum);
+            this.PerformanceFlowPanel.Controls.Add(this.LowPriorityCB);
+            this.PerformanceFlowPanel.Controls.Add(this.PerformanceStatusLabel);
+            this.PerformanceFlowPanel.AutoScroll = true;
+            this.PerformanceFlowPanel.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.PerformanceFlowPanel.Location = new System.Drawing.Point(3, 3);
+            this.PerformanceFlowPanel.Name = "PerformanceFlowPanel";
+            this.PerformanceFlowPanel.Padding = new System.Windows.Forms.Padding(12);
+            this.PerformanceFlowPanel.Size = new System.Drawing.Size(303, 334);
+            this.PerformanceFlowPanel.TabIndex = 0;
+            // 
+            // PresetLabel
+            // 
+            this.PresetLabel.AutoSize = true;
+            this.PresetLabel.Margin = new System.Windows.Forms.Padding(3, 6, 3, 0);
+            this.PresetLabel.Name = "PresetLabel";
+            this.PresetLabel.TabIndex = 0;
+            this.PresetLabel.Text = "Low Spec Mode";
+            // 
+            // PresetCombo
+            // 
+            this.PresetCombo.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.PerformanceFlowPanel.SetFlowBreak(this.PresetCombo, true);
+            this.PresetCombo.Items.AddRange(new object[] {
+            "Off",
+            "Balanced",
+            "Low",
+            "Minimum",
+            "Custom"});
+            this.PresetCombo.Name = "PresetCombo";
+            this.PresetCombo.Size = new System.Drawing.Size(150, 21);
+            this.PresetCombo.TabIndex = 1;
+            this.PresetCombo.SelectedIndexChanged += new System.EventHandler(this.PresetCombo_SelectedIndexChanged);
+            // 
+            // PresetInfoLabel
+            // 
+            this.PresetInfoLabel.AutoSize = true;
+            this.PerformanceFlowPanel.SetFlowBreak(this.PresetInfoLabel, true);
+            this.PresetInfoLabel.Margin = new System.Windows.Forms.Padding(3, 2, 3, 6);
+            this.PresetInfoLabel.MaximumSize = new System.Drawing.Size(300, 0);
+            this.PresetInfoLabel.Name = "PresetInfoLabel";
+            this.PresetInfoLabel.TabIndex = 2;
+            this.PresetInfoLabel.Text = "Preset description";
+            // 
+            // LowQualityCB
+            // 
+            this.LowQualityCB.AutoSize = true;
+            this.PerformanceFlowPanel.SetFlowBreak(this.LowQualityCB, true);
+            this.LowQualityCB.Name = "LowQualityCB";
+            this.LowQualityCB.TabIndex = 3;
+            this.LowQualityCB.Text = "Lowest Graphics Quality";
+            this.Helper.SetToolTip(this.LowQualityCB, "Forces the lowest graphics level and turns off anti-aliasing. Less GPU usage.");
+            this.LowQualityCB.UseVisualStyleBackColor = true;
+            this.LowQualityCB.CheckedChanged += new System.EventHandler(this.LowSpecOption_Changed);
+            // 
+            // LowTexturesCB
+            // 
+            this.LowTexturesCB.AutoSize = true;
+            this.PerformanceFlowPanel.SetFlowBreak(this.LowTexturesCB, true);
+            this.LowTexturesCB.Name = "LowTexturesCB";
+            this.LowTexturesCB.TabIndex = 4;
+            this.LowTexturesCB.Text = "Lowest Texture Quality";
+            this.Helper.SetToolTip(this.LowTexturesCB, "Loads the smallest version of every texture. Less RAM and VRAM usage.");
+            this.LowTexturesCB.UseVisualStyleBackColor = true;
+            this.LowTexturesCB.CheckedChanged += new System.EventHandler(this.LowSpecOption_Changed);
+            // 
+            // FreezeLightingCB
+            // 
+            this.FreezeLightingCB.AutoSize = true;
+            this.PerformanceFlowPanel.SetFlowBreak(this.FreezeLightingCB, true);
+            this.FreezeLightingCB.Name = "FreezeLightingCB";
+            this.FreezeLightingCB.TabIndex = 5;
+            this.FreezeLightingCB.Text = "Freeze Dynamic Lighting";
+            this.Helper.SetToolTip(this.FreezeLightingCB, "Stops updating voxel lighting and shadows. Less CPU usage, some places may look too dark or too bright.");
+            this.FreezeLightingCB.UseVisualStyleBackColor = true;
+            this.FreezeLightingCB.CheckedChanged += new System.EventHandler(this.LowSpecOption_Changed);
+            // 
+            // NoGrassCB
+            // 
+            this.NoGrassCB.AutoSize = true;
+            this.PerformanceFlowPanel.SetFlowBreak(this.NoGrassCB, true);
+            this.NoGrassCB.Name = "NoGrassCB";
+            this.NoGrassCB.TabIndex = 6;
+            this.NoGrassCB.Text = "Remove Grass";
+            this.Helper.SetToolTip(this.NoGrassCB, "Stops drawing terrain grass. Less GPU usage.");
+            this.NoGrassCB.UseVisualStyleBackColor = true;
+            this.NoGrassCB.CheckedChanged += new System.EventHandler(this.LowSpecOption_Changed);
+            // 
+            // GraySkyCB
+            // 
+            this.GraySkyCB.AutoSize = true;
+            this.PerformanceFlowPanel.SetFlowBreak(this.GraySkyCB, true);
+            this.GraySkyCB.Name = "GraySkyCB";
+            this.GraySkyCB.TabIndex = 7;
+            this.GraySkyCB.Text = "Plain Gray Sky";
+            this.Helper.SetToolTip(this.GraySkyCB, "Replaces the sky with a flat gray color.");
+            this.GraySkyCB.UseVisualStyleBackColor = true;
+            this.GraySkyCB.CheckedChanged += new System.EventHandler(this.LowSpecOption_Changed);
+            // 
+            // SimpleModelsCB
+            // 
+            this.SimpleModelsCB.AutoSize = true;
+            this.PerformanceFlowPanel.SetFlowBreak(this.SimpleModelsCB, true);
+            this.SimpleModelsCB.Name = "SimpleModelsCB";
+            this.SimpleModelsCB.TabIndex = 8;
+            this.SimpleModelsCB.Text = "Simplify Models";
+            this.Helper.SetToolTip(this.SimpleModelsCB, "Uses the least detailed version of solid modeled parts. Less GPU usage.");
+            this.SimpleModelsCB.UseVisualStyleBackColor = true;
+            this.SimpleModelsCB.CheckedChanged += new System.EventHandler(this.LowSpecOption_Changed);
+            // 
+            // SmallWindowCB
+            // 
+            this.SmallWindowCB.AutoSize = true;
+            this.PerformanceFlowPanel.SetFlowBreak(this.SmallWindowCB, true);
+            this.SmallWindowCB.Name = "SmallWindowCB";
+            this.SmallWindowCB.TabIndex = 9;
+            this.SmallWindowCB.Text = "Small Window (800x600)";
+            this.Helper.SetToolTip(this.SmallWindowCB, "Opens Roblox in a small window instead of fullscreen. Fewer pixels to draw, less GPU and VRAM usage.");
+            this.SmallWindowCB.UseVisualStyleBackColor = true;
+            this.SmallWindowCB.CheckedChanged += new System.EventHandler(this.LowSpecOption_Changed);
+            // 
+            // LimitFpsCB
+            // 
+            this.LimitFpsCB.AutoSize = true;
+            this.LimitFpsCB.Name = "LimitFpsCB";
+            this.LimitFpsCB.TabIndex = 10;
+            this.LimitFpsCB.Text = "Limit FPS";
+            this.Helper.SetToolTip(this.LimitFpsCB, "Caps how many frames per second every client draws. Usually the biggest saving when running many clients.");
+            this.LimitFpsCB.UseVisualStyleBackColor = true;
+            this.LimitFpsCB.CheckedChanged += new System.EventHandler(this.LowSpecOption_Changed);
+            // 
+            // LimitFpsNum
+            // 
+            this.PerformanceFlowPanel.SetFlowBreak(this.LimitFpsNum, true);
+            this.LimitFpsNum.Margin = new System.Windows.Forms.Padding(3, 1, 3, 0);
+            this.LimitFpsNum.Maximum = new decimal(new int[] {
+            240,
+            0,
+            0,
+            0});
+            this.LimitFpsNum.Minimum = new decimal(new int[] {
+            5,
+            0,
+            0,
+            0});
+            this.LimitFpsNum.Name = "LimitFpsNum";
+            this.LimitFpsNum.Size = new System.Drawing.Size(56, 20);
+            this.LimitFpsNum.TabIndex = 11;
+            this.LimitFpsNum.Value = new decimal(new int[] {
+            30,
+            0,
+            0,
+            0});
+            this.LimitFpsNum.ValueChanged += new System.EventHandler(this.LowSpecOption_Changed);
+            // 
+            // LowPriorityCB
+            // 
+            this.LowPriorityCB.AutoSize = true;
+            this.PerformanceFlowPanel.SetFlowBreak(this.LowPriorityCB, true);
+            this.LowPriorityCB.Name = "LowPriorityCB";
+            this.LowPriorityCB.TabIndex = 12;
+            this.LowPriorityCB.Text = "Low CPU Priority";
+            this.Helper.SetToolTip(this.LowPriorityCB, "Other programs get to use the CPU before Roblox does. Keeps your PC responsive with many clients open.");
+            this.LowPriorityCB.UseVisualStyleBackColor = true;
+            this.LowPriorityCB.CheckedChanged += new System.EventHandler(this.LowSpecOption_Changed);
+            // 
+            // PerformanceStatusLabel
+            // 
+            this.PerformanceStatusLabel.AutoSize = true;
+            this.PerformanceFlowPanel.SetFlowBreak(this.PerformanceStatusLabel, true);
+            this.PerformanceStatusLabel.Margin = new System.Windows.Forms.Padding(3, 8, 3, 0);
+            this.PerformanceStatusLabel.MaximumSize = new System.Drawing.Size(300, 0);
+            this.PerformanceStatusLabel.Name = "PerformanceStatusLabel";
+            this.PerformanceStatusLabel.TabIndex = 13;
+            this.PerformanceStatusLabel.Text = "Status";
+            // 
             // MiscellaneousTab
             // 
             this.MiscellaneousTab.Controls.Add(this.MiscellaneousFlowPanel);
@@ -723,9 +943,9 @@ namespace RBX_Alt_Manager.Forms
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(317, 369);
+            this.ClientSize = new System.Drawing.Size(352, 416);
             this.Controls.Add(this.SettingsTC);
-            this.MinimumSize = new System.Drawing.Size(333, 408);
+            this.MinimumSize = new System.Drawing.Size(368, 455);
             this.Name = "SettingsForm";
             this.ShowIcon = false;
             this.Text = "Settings";
@@ -746,6 +966,10 @@ namespace RBX_Alt_Manager.Forms
             this.MiscellaneousFlowPanel.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.PresenceUpdateRateNum)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.MaxFPSValue)).EndInit();
+            this.PerformanceTab.ResumeLayout(false);
+            this.PerformanceFlowPanel.ResumeLayout(false);
+            this.PerformanceFlowPanel.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.LimitFpsNum)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -799,5 +1023,21 @@ namespace RBX_Alt_Manager.Forms
         private System.Windows.Forms.OpenFileDialog CustomClientSettingsDialog;
         private System.Windows.Forms.CheckBox AutoCookieRefreshCB;
         private System.Windows.Forms.Button ForceUpdateButton;
+        private System.Windows.Forms.TabPage PerformanceTab;
+        private System.Windows.Forms.FlowLayoutPanel PerformanceFlowPanel;
+        private System.Windows.Forms.Label PresetLabel;
+        private System.Windows.Forms.ComboBox PresetCombo;
+        private System.Windows.Forms.Label PresetInfoLabel;
+        private System.Windows.Forms.CheckBox LowQualityCB;
+        private System.Windows.Forms.CheckBox LowTexturesCB;
+        private System.Windows.Forms.CheckBox FreezeLightingCB;
+        private System.Windows.Forms.CheckBox NoGrassCB;
+        private System.Windows.Forms.CheckBox GraySkyCB;
+        private System.Windows.Forms.CheckBox SimpleModelsCB;
+        private System.Windows.Forms.CheckBox SmallWindowCB;
+        private System.Windows.Forms.CheckBox LowPriorityCB;
+        private System.Windows.Forms.CheckBox LimitFpsCB;
+        private System.Windows.Forms.NumericUpDown LimitFpsNum;
+        private System.Windows.Forms.Label PerformanceStatusLabel;
     }
 }

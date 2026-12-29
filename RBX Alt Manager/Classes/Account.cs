@@ -511,8 +511,6 @@ namespace RBX_Alt_Manager
                 BrowserTrackerID = r.Next(100000, 175000).ToString() + r.Next(100000, 900000).ToString(); // oh god this is ugly
             }
 
-            try { ClientSettingsPatcher.PatchSettings(); } catch (Exception Ex) { Program.Logger.Error($"Failed to patch ClientAppSettings: {Ex}"); }
-
             if (!GetCSRFToken(out string Token)) return $"ERROR: Account Session Expired, re-add the account or try again. (Invalid X-CSRF-Token)\n{Token}";
 
             if (AccountManager.ShuffleJobID && string.IsNullOrEmpty(JobID))
@@ -526,7 +524,7 @@ namespace RBX_Alt_Manager
                     {
                         foreach(Process proc in Process.GetProcessesByName("RobloxPlayerBeta"))
                         {
-                            var TrackerMatch = Regex.Match(proc.GetCommandLine(), @"\-b (\d+)");
+                            var TrackerMatch = Regex.Match(proc.GetCommandLine() ?? string.Empty, @"\-b (\d+)");
                             string TrackerID = TrackerMatch.Success ? TrackerMatch.Groups[1].Value : string.Empty;
 
                             if (TrackerID == BrowserTrackerID)
@@ -608,6 +606,9 @@ namespace RBX_Alt_Manager
                     }
                 }
 
+                // Has to happen after the last process is closed, Roblox overwrites its settings when it exits
+                try { ClientSettingsPatcher.PatchSettings(); } catch (Exception Ex) { Program.Logger.Error($"Failed to patch ClientAppSettings: {Ex}"); }
+
                 double LaunchTime = Math.Floor((DateTime.UtcNow - new DateTime(1970, 1, 1)).TotalSeconds * 1000);
 
                 if (AccountManager.UseOldJoin)
@@ -637,6 +638,7 @@ namespace RBX_Alt_Manager
                     });
 
                     _ = Task.Run(AdjustWindowPosition);
+                    _ = Task.Run(LowSpecMode.LowerPriority);
 
                     return "Success";
                 }
@@ -661,6 +663,7 @@ namespace RBX_Alt_Manager
                             AccountManager.Instance.NextAccount();
 
                             _ = Task.Run(AdjustWindowPosition);
+                            _ = Task.Run(LowSpecMode.LowerPriority);
                         }
                         catch (Exception x)
                         {
@@ -696,7 +699,7 @@ namespace RBX_Alt_Manager
                 {
                     if (process.MainWindowHandle == IntPtr.Zero) continue;
 
-                    string CommandLine = process.GetCommandLine();
+                    string CommandLine = process.GetCommandLine() ?? string.Empty;
 
                     var TrackerMatch = Regex.Match(CommandLine, @"\-b (\d+)");
                     string TrackerID = TrackerMatch.Success ? TrackerMatch.Groups[1].Value : string.Empty;

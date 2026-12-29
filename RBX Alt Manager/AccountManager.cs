@@ -79,6 +79,7 @@ namespace RBX_Alt_Manager
         public static IniSection AccountControl;
         public static IniSection Watcher;
         public static IniSection Prompts;
+        public static IniSection LowSpec;
 
         private static Mutex rbxMultiMutex;
         private readonly static object saveLock = new object();
@@ -117,6 +118,7 @@ namespace RBX_Alt_Manager
             AccountControl = IniSettings.Section("AccountControl");
             Watcher = IniSettings.Section("Watcher");
             Prompts = IniSettings.Section("Prompts");
+            LowSpec = IniSettings.Section("LowSpec");
 
             if (!General.Exists("CheckForUpdates")) General.Set("CheckForUpdates", "true");
             if (!General.Exists("AccountJoinDelay")) General.Set("AccountJoinDelay", "8");

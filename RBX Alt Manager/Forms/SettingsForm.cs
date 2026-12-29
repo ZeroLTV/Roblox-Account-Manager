@@ -1,5 +1,7 @@
 ﻿using Microsoft.Win32;
+using RBX_Alt_Manager.Classes;
 using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.Drawing;
 using System.IO;
@@ -66,6 +68,9 @@ namespace RBX_Alt_Manager.Forms
 
                 StartOnPCStartup.Checked = true;
             }
+
+            ShowLowSpecOptions(LowSpecMode.Options);
+            UpdateLowSpecStatus(null);
 
             SettingsLoaded = true;
 
@@ -284,6 +289,105 @@ namespace RBX_Alt_Manager.Forms
 
         #endregion
 
+        #region Performance
+
+        private bool ShowingLowSpecOptions = false;
+
+        private void ShowLowSpecOptions(LowSpecOptions Options)
+        {
+            ShowingLowSpecOptions = true;
+
+            PresetCombo.SelectedIndex = (int)Options.Preset;
+            LowQualityCB.Checked = Options.LowQuality;
+            LowTexturesCB.Checked = Options.LowTextures;
+            FreezeLightingCB.Checked = Options.FreezeLighting;
+            NoGrassCB.Checked = Options.NoGrass;
+            GraySkyCB.Checked = Options.GraySky;
+            SimpleModelsCB.Checked = Options.SimpleModels;
+            SmallWindowCB.Checked = Options.SmallWindow;
+            LimitFpsCB.Checked = Options.LimitFps;
+            LimitFpsNum.Value = Options.Fps;
+            LimitFpsNum.Enabled = Options.LimitFps;
+            LowPriorityCB.Checked = Options.LowPriority;
+
+            // A custom ClientAppSettings file replaces these, the other options don't use it
+            foreach (CheckBox Graphics in new[] { LowQualityCB, LowTexturesCB, FreezeLightingCB, NoGrassCB, GraySkyCB, SimpleModelsCB })
+                Graphics.Enabled = !OverrideWithCustomCB.Checked;
+
+            PresetInfoLabel.Text = Options.Preset switch
+            {
+                LowSpecPreset.Balanced => "Blurrier textures and no grass at 60 FPS. For playing on a weaker PC.",
+                LowSpecPreset.Low => "Low graphics at 30 FPS. For running a few accounts at once.",
+                LowSpecPreset.Minimum => "Uses as little as possible at 15 FPS. For AFK accounts, not for playing.",
+                LowSpecPreset.Custom => "Your own selection of the options below.",
+                _ => "Roblox uses its normal settings. Pick a preset or tick options to use fewer resources."
+            };
+
+            ShowingLowSpecOptions = false;
+        }
+
+        private void PresetCombo_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (!SettingsLoaded || ShowingLowSpecOptions) return;
+
+            LowSpecPreset Preset = (LowSpecPreset)PresetCombo.SelectedIndex;
+
+            SetLowSpecOptions(Preset == LowSpecPreset.Custom ? ReadLowSpecOptions() : LowSpecOptions.FromPreset(Preset)); // Custom starts from whatever is ticked right now
+        }
+
+        private void LowSpecOption_Changed(object sender, EventArgs e)
+        {
+            if (!SettingsLoaded || ShowingLowSpecOptions) return;
+
+            SetLowSpecOptions(ReadLowSpecOptions());
+        }
+
+        private LowSpecOptions ReadLowSpecOptions() => new LowSpecOptions
+        {
+            Preset = LowSpecPreset.Custom,
+            LowQuality = LowQualityCB.Checked,
+            LowTextures = LowTexturesCB.Checked,
+            FreezeLighting = FreezeLightingCB.Checked,
+            NoGrass = NoGrassCB.Checked,
+            GraySky = GraySkyCB.Checked,
+            SimpleModels = SimpleModelsCB.Checked,
+            SmallWindow = SmallWindowCB.Checked,
+            LimitFps = LimitFpsCB.Checked,
+            Fps = (int)LimitFpsNum.Value,
+            LowPriority = LowPriorityCB.Checked
+        };
+
+        private void SetLowSpecOptions(LowSpecOptions Options)
+        {
+            Options.Save(AccountManager.LowSpec);
+            AccountManager.IniSettings.Save("RAMSettings.ini");
+
+            ShowLowSpecOptions(Options);
+            UpdateLowSpecStatus(ClientSettingsPatcher.PatchSettings());
+        }
+
+        private void UpdateLowSpecStatus(List<string> Problems)
+        {
+            List<string> Status = new List<string>();
+
+            if (Problems != null) Status.AddRange(Problems);
+
+            if (LowSpecMode.Options.Preset != LowSpecPreset.Off)
+            {
+                if (OverrideWithCustomCB.Checked)
+                    Status.Add("The grayed out options are replaced by your custom ClientAppSettings.");
+
+                if (AccountManager.Watcher.Get<bool>("Enabled") && AccountManager.Watcher.Get<bool>("CloseRbxMemory"))
+                    Status.Add("The Watcher closes clients that use little memory, lower its limit if clients close by themselves.");
+            }
+
+            if (Status.Count == 0) Status.Add("Applies to every client the next time it's launched.");
+
+            PerformanceStatusLabel.Text = string.Join("\n", Status);
+        }
+
+        #endregion
+
         #region Miscellaneous
 
         private void PresenceCB_CheckedChanged(object sender, EventArgs e)
@@ -338,11 +442,16 @@ namespace RBX_Alt_Manager.Forms
                     {
                         string FileName = Path.Combine(Environment.CurrentDirectory, "CustomClientAppSettings.json");
 
-                        File.Copy(CustomClientSettingsDialog.FileName, FileName);
+                        if (!string.Equals(Path.GetFullPath(CustomClientSettingsDialog.FileName), FileName, StringComparison.OrdinalIgnoreCase))
+                            File.Copy(CustomClientSettingsDialog.FileName, FileName, true);
+
                         AccountManager.General.Set("CustomClientSettings", FileName);
                     }
                     else
+                    {
                         MessageBox.Show("Invalid file selected, make sure it contains valid JSON", "Settings", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        Remove();
+                    }
                 }
                 else
                     Remove();
@@ -351,6 +460,9 @@ namespace RBX_Alt_Manager.Forms
                 Remove();
             
             AccountManager.IniSettings.Save("RAMSettings.ini");
+
+            ShowLowSpecOptions(LowSpecMode.Options);
+            UpdateLowSpecStatus(null);
         }
 
         private void ForceUpdateButton_Click(object sender, EventArgs e)
@@ -412,6 +524,12 @@ namespace RBX_Alt_Manager.Forms
                 {
                     control.BackColor = ThemeEditor.LabelTransparent ? Color.Transparent : ThemeEditor.LabelBackground;
                     control.ForeColor = ThemeEditor.LabelForeground;
+                }
+                else if (control is ComboBox combo)
+                {
+                    combo.FlatStyle = FlatStyle.Flat;
+                    combo.BackColor = ThemeEditor.TextBoxesBackground;
+                    combo.ForeColor = ThemeEditor.TextBoxesForeground;
                 }
                 else if (control is ListBox)
                 {
