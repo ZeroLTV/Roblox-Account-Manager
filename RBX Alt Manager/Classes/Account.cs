@@ -110,7 +110,37 @@ namespace RBX_Alt_Manager
             }
         }
 
-        public RestRequest MakeRequest(string url, Method method = Method.Get) => new RestRequest(url, method).AddCookie(".ROBLOSECURITY", SecurityToken, "/", ".roblox.com");
+        public RestRequest MakeRequest(string url, Method method = Method.Get)
+        {
+            RestRequest request = new RestRequest(url, method).AddCookie(".ROBLOSECURITY", SecurityToken, "/", ".roblox.com");
+
+            request.OnAfterRequest = response => { SaveRotatedCookie(response); return default; };
+
+            return request;
+        }
+
+        /// <summary>
+        /// Roblox can replace the cookie of an account in any response, the old one stops working some time after that.
+        /// </summary>
+        private void SaveRotatedCookie(System.Net.Http.HttpResponseMessage Response)
+        {
+            const string Name = ".ROBLOSECURITY=";
+
+            if (!Response.Headers.TryGetValues("Set-Cookie", out IEnumerable<string> Cookies)) return;
+
+            string Value = Cookies.LastOrDefault(Cookie => Cookie.StartsWith(Name, StringComparison.OrdinalIgnoreCase))?.Substring(Name.Length).Split(';')[0].Trim();
+
+            if (string.IsNullOrEmpty(Value) || Value.Length < 100 || Value == SecurityToken) return; // It's empty or a placeholder if Roblox is removing the cookie
+
+            SecurityToken = Value;
+            Program.Logger.Info($"Saved the new cookie of {Username}");
+
+            try { AccountManager.SaveAccounts(true); }
+            catch (Exception x) { Program.Logger.Error($"Failed to save the new cookie of {Username}: {x}"); }
+        }
+
+        /// <summary>Why the last authentication ticket was refused</summary>
+        [JsonIgnore] public string AuthTicketError = string.Empty;
 
         public bool GetAuthTicket(out string Ticket)
         {
@@ -118,7 +148,8 @@ namespace RBX_Alt_Manager
 
             if (!GetCSRFToken(out string Token)) return false;
 
-            RestRequest request = MakeRequest("/v1/authentication-ticket/", Method.Post).AddHeader("X-CSRF-TOKEN", Token).AddHeader("Referer", "https://www.roblox.com/games/4924922222/Brookhaven-RP");
+            // Roblox refuses requests for a ticket that aren't json, even though there's nothing to send
+            RestRequest request = MakeRequest("/v1/authentication-ticket/", Method.Post).AddHeader("X-CSRF-TOKEN", Token).AddHeader("Referer", "https://www.roblox.com/games/2753915549/Blox-Fruits").AddJsonBody(string.Empty);
 
             RestResponse response = AccountManager.AuthClient.Execute(request);
 
@@ -130,6 +161,10 @@ namespace RBX_Alt_Manager
 
                 return true;
             }
+
+            string Reason = string.IsNullOrEmpty(response.Content) ? response.ErrorMessage ?? string.Empty : response.Content;
+
+            AuthTicketError = $"[{(int)response.StatusCode} {response.StatusCode}] {(Reason.Length > 300 ? Reason.Substring(0, 300) : Reason)}";
 
             return false;
         }
@@ -680,7 +715,7 @@ namespace RBX_Alt_Manager
                 }
             }
             else
-                return "ERROR: Invalid Authentication Ticket, re-add the account or try again\n(Failed to get Authentication Ticket, Roblox has probably signed you out)";
+                return $"ERROR: Roblox refused to give an Authentication Ticket\n{AuthTicketError}";
         }
 
         public async void AdjustWindowPosition()

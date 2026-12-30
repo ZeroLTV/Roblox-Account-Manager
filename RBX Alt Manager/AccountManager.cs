@@ -460,7 +460,7 @@ namespace RBX_Alt_Manager
 
         public static void SaveAccounts(bool BypassRateLimit = false, bool BypassCountCheck = false)
         {
-            if ((!BypassRateLimit && (DateTime.Now - startTime).Seconds < 2) || (!BypassCountCheck && AccountsList.Count == 0)) return;
+            if ((!BypassRateLimit && (DateTime.Now - startTime).TotalSeconds < 2) || (!BypassCountCheck && AccountsList.Count == 0)) return;
 
             lock (saveLock)
             {
@@ -2361,7 +2361,11 @@ namespace RBX_Alt_Manager
 
             Program.Logger.Error($"Failed to launch {account.Username}: {Result}");
 
-            string Error = Result.Contains("Session Expired") || Result.Contains("Authentication Ticket") ? "Signed out, add it again" : (Result.Contains("executable") ? "Roblox isn't installed" : "Couldn't open");
+            string Error = Result.Contains("[401 ") ? "Signed out, add it again"
+                : Result.Contains("[429 ") ? "Too many requests, wait a minute"
+                : Regex.Match(Result, @"\[([1-9]\d+) ") is Match Code && Code.Success ? $"Roblox refused (error {Code.Groups[1].Value})"
+                : Result.Contains("[0 ") ? "Couldn't reach Roblox"
+                : Result.Contains("executable") ? "Roblox isn't installed" : "Couldn't open";
 
             SetLaunchStatus(account, null, Error, Result);
             if (!IsLaunching) SetStatus($"{account.Username}: {Error}", true);
