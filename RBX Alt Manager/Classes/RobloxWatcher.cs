@@ -91,8 +91,7 @@ namespace RBX_Alt_Manager.Classes
 
                 if (RememberWindowPositions && !IsIconic(process.MainWindowHandle) && !BlackScreen.IsCovered(process.MainWindowHandle) && (DateTime.Now - process.StartTime).TotalSeconds > 30)
                 {
-                    var TrackerMatch = Regex.Match(CommandLine, @"\-b (\d+)");
-                    string TrackerID = TrackerMatch.Success ? TrackerMatch.Groups[1].Value : string.Empty;
+                    string TrackerID = process.GetTrackerID();
 
                     if (AccountManager.AccountsList.FirstOrDefault(Account => Account.BrowserTrackerID == TrackerID) is Account account)
                         try

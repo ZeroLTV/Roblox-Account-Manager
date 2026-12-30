@@ -5,7 +5,6 @@ using System.Diagnostics;
 using System.Drawing;
 using System.Linq;
 using System.Runtime.InteropServices;
-using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
@@ -157,9 +156,9 @@ namespace RBX_Alt_Manager.Classes
                     {
                         if (process.MainWindowHandle == IntPtr.Zero || (DateTime.Now - process.StartTime).TotalSeconds < StartupDelay) continue;
 
-                        Match Tracker = Regex.Match(process.GetCommandLine() ?? string.Empty, @"\-b (\d+)");
+                        string TrackerID = process.GetTrackerID();
 
-                        if (Tracker.Success) Clients.Add(new Client { Id = process.Id, Window = process.MainWindowHandle, TrackerID = Tracker.Groups[1].Value });
+                        if (!string.IsNullOrEmpty(TrackerID)) Clients.Add(new Client { Id = process.Id, Window = process.MainWindowHandle, TrackerID = TrackerID });
                     }
                     catch { } // Already closed, or Roblox's second process which can't be accessed
 

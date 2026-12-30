@@ -1616,13 +1616,13 @@ namespace RBX_Alt_Manager
                 PlaceID.Text = string.IsNullOrEmpty(PlaceId) ? OwnServer.Value.PlaceId : PlaceId;
                 JobID.Text = JobId;
                 ShownServer = (PlaceID.Text, JobID.Text);
-                SetStatus($"Showing the server saved to {(HideUsernamesCheckbox.Checked ? "this account" : account.Username)}");
+                if (!IsLaunching) SetStatus($"Showing the server saved to {(HideUsernamesCheckbox.Checked ? "this account" : account.Username)}");
             }
             else if (IsShowingSavedServer)
             {
                 (PlaceID.Text, JobID.Text) = OwnServer.Value;
                 ShownServer = null;
-                SetStatus(null);
+                if (!IsLaunching) SetStatus(null);
             }
         }
 

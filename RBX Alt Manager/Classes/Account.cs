@@ -562,10 +562,7 @@ namespace RBX_Alt_Manager
                     {
                         foreach(Process proc in Process.GetProcessesByName("RobloxPlayerBeta"))
                         {
-                            var TrackerMatch = Regex.Match(proc.GetCommandLine() ?? string.Empty, @"\-b (\d+)");
-                            string TrackerID = TrackerMatch.Success ? TrackerMatch.Groups[1].Value : string.Empty;
-
-                            if (TrackerID == BrowserTrackerID)
+                            if (proc.GetTrackerID() == BrowserTrackerID)
                             {
                                 try // ignore ObjectDisposedExceptions
                                 {
@@ -696,7 +693,7 @@ namespace RBX_Alt_Manager
                                 LaunchInfo.FileName = $"roblox-player:1+launchmode:play+gameinfo:{Ticket}+launchtime:{LaunchTime}+placelauncherurl:{HttpUtility.UrlEncode($"https://assetgame.roblox.com/game/PlaceLauncher.ashx?request=RequestGame{(string.IsNullOrEmpty(JobID) ? "" : "Job")}&browserTrackerId={BrowserTrackerID}&placeId={PlaceID}{(string.IsNullOrEmpty(JobID) ? "" : ("&gameId=" + JobID))}&isPlayTogetherGame=false{(AccountManager.IsTeleport ? "&isTeleport=true" : "")}")}+browsertrackerid:{BrowserTrackerID}+robloxLocale:en_us+gameLocale:en_us+channel:+LaunchExp:InApp";
                             Process Launcher = Process.Start(LaunchInfo);
                             
-                            Launcher.WaitForExit();
+                            WaitForLauncher(Launcher, BrowserTrackerID, AccountManager.General.Get<bool>("AsyncJoin"));
 
                             AccountManager.Instance.NextAccount();
 
@@ -718,6 +715,34 @@ namespace RBX_Alt_Manager
                 return $"ERROR: Roblox refused to give an Authentication Ticket\n{AuthTicketError}";
         }
 
+        /// <summary>
+        /// Waits until the next account can be launched. What was started can be a launcher that closes by itself, a launcher that stays open, or the game itself, so waiting for it to close could take until the user stops playing.
+        /// </summary>
+        /// <param name="WaitForWindow">Async Launching has no delay between accounts, the game has to be open first</param>
+        private static void WaitForLauncher(Process Launcher, string TrackerID, bool WaitForWindow)
+        {
+            if (Launcher == null) return; // Windows doesn't always tell which process it started
+
+            DateTime Ends = DateTime.UtcNow.AddSeconds(60);
+
+            bool IsReady(Process Client)
+            {
+                try { return !WaitForWindow || Client.MainWindowHandle != IntPtr.Zero; }
+                catch { return true; } // Closed in the meantime
+            }
+
+            using (Launcher)
+                while (DateTime.UtcNow < Ends)
+                {
+                    if (Launcher.WaitForExit(250)) return;
+
+                    Process[] Clients = Process.GetProcessesByName("RobloxPlayerBeta");
+
+                    try { if ((Clients.FirstOrDefault(Client => Client.Id == Launcher.Id) ?? Clients.FirstOrDefault(Client => Client.GetTrackerID() == TrackerID)) is Process Game && IsReady(Game)) return; }
+                    finally { foreach (Process Client in Clients) Client.Dispose(); }
+                }
+        }
+
         public async void AdjustWindowPosition()
         {
             if (!RobloxWatcher.RememberWindowPositions)
@@ -737,12 +762,7 @@ namespace RBX_Alt_Manager
                 {
                     if (process.MainWindowHandle == IntPtr.Zero) continue;
 
-                    string CommandLine = process.GetCommandLine() ?? string.Empty;
-
-                    var TrackerMatch = Regex.Match(CommandLine, @"\-b (\d+)");
-                    string TrackerID = TrackerMatch.Success ? TrackerMatch.Groups[1].Value : string.Empty;
-
-                    if (TrackerID != BrowserTrackerID) continue;
+                    if (process.GetTrackerID() != BrowserTrackerID) continue;
 
                     Found = true;
 

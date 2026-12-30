@@ -19,6 +19,7 @@ using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -130,6 +131,13 @@ public static Color Lerp(this Color s, Color t, float k)
 
         return CommandLine;
     }
+
+    private static readonly Regex TrackerRegex = new Regex(@"(?:-b |browsertrackerid:)(\d+)", RegexOptions.IgnoreCase);
+
+    /// <summary>
+    /// The id that tells which account a client belongs to. It's an argument if a launcher started the client, or part of the roblox-player link if the client was opened directly.
+    /// </summary>
+    public static string GetTrackerID(this Process process) => TrackerRegex.Match(process.GetCommandLine() ?? string.Empty) is Match Tracker && Tracker.Success ? Tracker.Groups[1].Value : string.Empty;
 
     private static string QueryCommandLine(Process process)
     {
