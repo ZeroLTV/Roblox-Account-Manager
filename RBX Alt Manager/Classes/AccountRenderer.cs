@@ -16,6 +16,14 @@ namespace RBX_Alt_Manager.Classes
         public static (string Text, Color Color) GetStatus(Account account)
         {
             if (!string.IsNullOrEmpty(account.LaunchError)) return (account.LaunchError, Skin.Bad);
+
+            var (Text, Color) = GetActivity(account);
+
+            return !BlackScreen.IsOn(account) ? (Text, Color) : (string.IsNullOrEmpty(Text) ? "Black screen" : $"{Text}, black screen", Color);
+        }
+
+        private static (string Text, Color Color) GetActivity(Account account)
+        {
             if (!string.IsNullOrEmpty(account.LaunchStatus)) return (account.LaunchStatus, ThemeEditor.AccountForeground);
 
             if (AccountManager.General.Get<bool>("ShowPresence") && account.Presence != null)

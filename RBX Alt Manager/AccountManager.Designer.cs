@@ -69,6 +69,7 @@ namespace RBX_Alt_Manager
             this.copySecurityTokenToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.copyRbxplayerLinkToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.copyAppLinkToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.BlackScreenMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.HideUsernamesCheckbox = new System.Windows.Forms.CheckBox();
             this.BrowserButton = new System.Windows.Forms.Button();
             this.ArgumentsB = new System.Windows.Forms.Button();
@@ -269,6 +270,7 @@ namespace RBX_Alt_Manager
             this.sortAlphabeticallyToolStripMenuItem,
             this.quickLogInToolStripMenuItem,
             this.moveGroupUpToolStripMenuItem,
+            this.BlackScreenMenuItem,
             this.infoToolStripMenuItem,
             this.viewFieldsToolStripMenuItem,
             this.ShowDetailsToolStripMenuItem,
@@ -277,7 +279,8 @@ namespace RBX_Alt_Manager
             this.copyRbxplayerLinkToolStripMenuItem,
             this.copyAppLinkToolStripMenuItem});
             this.AccountsStrip.Name = "contextMenuStrip1";
-            this.AccountsStrip.Size = new System.Drawing.Size(209, 290);
+            this.AccountsStrip.Size = new System.Drawing.Size(209, 312);
+            this.AccountsStrip.Opening += new System.ComponentModel.CancelEventHandler(this.AccountsStrip_Opening);
             // 
             // addAccountsToolStripMenuItem
             // 
@@ -449,6 +452,14 @@ namespace RBX_Alt_Manager
             this.copyAppLinkToolStripMenuItem.Size = new System.Drawing.Size(208, 22);
             this.copyAppLinkToolStripMenuItem.Text = "Copy App Link";
             this.copyAppLinkToolStripMenuItem.Click += new System.EventHandler(this.copyAppLinkToolStripMenuItem_Click);
+            // 
+            // BlackScreenMenuItem
+            // 
+            this.BlackScreenMenuItem.Name = "BlackScreenMenuItem";
+            this.BlackScreenMenuItem.Size = new System.Drawing.Size(208, 22);
+            this.BlackScreenMenuItem.Text = "Turn On Black Screen";
+            this.BlackScreenMenuItem.ToolTipText = "Shrinks and minimizes the game behind a black window to save GPU, the account stays in the server";
+            this.BlackScreenMenuItem.Click += new System.EventHandler(this.BlackScreenMenuItem_Click);
             // 
             // HideUsernamesCheckbox
             // 
@@ -1192,6 +1203,7 @@ namespace RBX_Alt_Manager
         private System.Windows.Forms.ToolStripMenuItem moveGroupUpToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem moveToToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem copyAppLinkToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem BlackScreenMenuItem;
         private System.Windows.Forms.Button JoinDiscord;
         private MenuButton OpenBrowser;
         private System.Windows.Forms.ToolStripMenuItem copyProfileToolStripMenuItem;

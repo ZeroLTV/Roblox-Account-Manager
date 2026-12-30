@@ -382,6 +382,7 @@
     <Compile Include="Classes\AccountBrowser.cs" />
     <Compile Include="Classes\ClientSettingsPatcher.cs" />
     <Compile Include="Classes\LowSpecMode.cs" />
+    <Compile Include="Classes\BlackScreen.cs" />
     <Compile Include="Classes\Skin.cs" />
     <Compile Include="Classes\Avatars.cs" />
     <Compile Include="Classes\Cryptography.cs" />

@@ -53,6 +53,7 @@ namespace RBX_Alt_Manager.Forms
             PresenceUpdateRateNum .Value = AccountManager.General.Get<int>("PresenceUpdateRate");
             UnlockFPSCB.Checked = AccountManager.General.Get<bool>("UnlockFPS");
             MaxFPSValue.Value = AccountManager.General.Get<int>("MaxFPSValue");
+            RememberBlackScreenCB.Checked = AccountManager.General.Get<bool>("RememberBlackScreen");
 
             if (AccountManager.General.Exists("CustomClientSettings") && File.Exists(AccountManager.General.Get<string>("CustomClientSettings")))
             {
@@ -396,6 +397,14 @@ namespace RBX_Alt_Manager.Forms
         #endregion
 
         #region Miscellaneous
+
+        private void RememberBlackScreenCB_CheckedChanged(object sender, EventArgs e)
+        {
+            if (!SettingsLoaded) return;
+
+            AccountManager.General.Set("RememberBlackScreen", RememberBlackScreenCB.Checked ? "true" : "false");
+            AccountManager.IniSettings.Save("RAMSettings.ini");
+        }
 
         private void PresenceCB_CheckedChanged(object sender, EventArgs e)
         {

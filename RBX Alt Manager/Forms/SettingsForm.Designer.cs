@@ -92,6 +92,7 @@ namespace RBX_Alt_Manager.Forms
             this.SimpleModelsCB = new System.Windows.Forms.CheckBox();
             this.SmallWindowCB = new System.Windows.Forms.CheckBox();
             this.LowPriorityCB = new System.Windows.Forms.CheckBox();
+            this.RememberBlackScreenCB = new System.Windows.Forms.CheckBox();
             this.LimitFpsCB = new System.Windows.Forms.CheckBox();
             this.LimitFpsNum = new System.Windows.Forms.NumericUpDown();
             this.PerformanceStatusLabel = new System.Windows.Forms.Label();
@@ -617,6 +618,7 @@ namespace RBX_Alt_Manager.Forms
             this.PerformanceFlowPanel.Controls.Add(this.FPSCapLabel);
             this.PerformanceFlowPanel.Controls.Add(this.MaxFPSValue);
             this.PerformanceFlowPanel.Controls.Add(this.OverrideWithCustomCB);
+            this.PerformanceFlowPanel.Controls.Add(this.RememberBlackScreenCB);
             this.PerformanceFlowPanel.Controls.Add(this.PerformanceStatusLabel);
             this.PerformanceFlowPanel.AutoScroll = true;
             this.PerformanceFlowPanel.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -781,6 +783,17 @@ namespace RBX_Alt_Manager.Forms
             this.LowPriorityCB.UseVisualStyleBackColor = true;
             this.LowPriorityCB.CheckedChanged += new System.EventHandler(this.LowSpecOption_Changed);
             // 
+            // RememberBlackScreenCB
+            // 
+            this.RememberBlackScreenCB.AutoSize = true;
+            this.PerformanceFlowPanel.SetFlowBreak(this.RememberBlackScreenCB, true);
+            this.RememberBlackScreenCB.Name = "RememberBlackScreenCB";
+            this.RememberBlackScreenCB.TabIndex = 13;
+            this.RememberBlackScreenCB.Text = "Remember Black Screen";
+            this.Helper.SetToolTip(this.RememberBlackScreenCB, "Accounts you turned Black Screen on for go black again the next time they join.\r\nWhen this is off, it only lasts until the game is closed.");
+            this.RememberBlackScreenCB.UseVisualStyleBackColor = true;
+            this.RememberBlackScreenCB.CheckedChanged += new System.EventHandler(this.RememberBlackScreenCB_CheckedChanged);
+            // 
             // PerformanceStatusLabel
             // 
             this.PerformanceStatusLabel.AutoSize = true;
@@ -788,7 +801,7 @@ namespace RBX_Alt_Manager.Forms
             this.PerformanceStatusLabel.Margin = new System.Windows.Forms.Padding(3, 8, 3, 0);
             this.PerformanceStatusLabel.MaximumSize = new System.Drawing.Size(300, 0);
             this.PerformanceStatusLabel.Name = "PerformanceStatusLabel";
-            this.PerformanceStatusLabel.TabIndex = 13;
+            this.PerformanceStatusLabel.TabIndex = 14;
             this.PerformanceStatusLabel.Text = "Status";
             // 
             // MiscellaneousTab
@@ -1037,6 +1050,7 @@ namespace RBX_Alt_Manager.Forms
         private System.Windows.Forms.CheckBox SimpleModelsCB;
         private System.Windows.Forms.CheckBox SmallWindowCB;
         private System.Windows.Forms.CheckBox LowPriorityCB;
+        private System.Windows.Forms.CheckBox RememberBlackScreenCB;
         private System.Windows.Forms.CheckBox LimitFpsCB;
         private System.Windows.Forms.NumericUpDown LimitFpsNum;
         private System.Windows.Forms.Label PerformanceStatusLabel;

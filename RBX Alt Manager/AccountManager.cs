@@ -149,6 +149,7 @@ namespace RBX_Alt_Manager
             if (!General.Exists("PresenceUpdateRate")) General.Set("PresenceUpdateRate", "5");
             if (!General.Exists("UnlockFPS")) General.Set("UnlockFPS", "false");
             if (!General.Exists("MaxFPSValue")) General.Set("MaxFPSValue", "120");
+            if (!General.Exists("RememberBlackScreen")) General.Set("RememberBlackScreen", "true");
             if (!General.Exists("UseCefSharpBrowser")) General.Set("UseCefSharpBrowser", "false");
 
             if (!Developer.Exists("DevMode")) Developer.Set("DevMode", "false");
@@ -447,6 +448,7 @@ namespace RBX_Alt_Manager
 
             AccountsView.SetObjects(AccountsList);
             RefreshView();
+            BlackScreen.AccountsLoaded();
 
             if (AccountsList.Count > 0)
             {
@@ -798,8 +800,10 @@ namespace RBX_Alt_Manager
 
             RGForm.RecentGameSelected += (sender, e) => { PlaceID.Text = e.Game.Details?.placeId.ToString(); };
 
-            PlaceID.Text = General.Exists("SavedPlaceId") ? General.Get("SavedPlaceId") : "5315046213";
+            PlaceID.Text = General.Exists("SavedPlaceId") ? General.Get("SavedPlaceId") : DefaultPlaceId;
             UserID.Text = General.Exists("SavedFollowUser") ? General.Get("SavedFollowUser") : string.Empty;
+
+            BlackScreen.Start();
 
             if (!Developer.Get<bool>("DevMode"))
             {
@@ -1576,9 +1580,74 @@ namespace RBX_Alt_Manager
             Alias.Text = SelectedAccount.Alias;
             DescriptionBox.Text = SelectedAccount.Description;
 
-            if (!string.IsNullOrEmpty(SelectedAccount.GetField("SavedPlaceId"))) PlaceID.Text = SelectedAccount.GetField("SavedPlaceId");
-            if (!string.IsNullOrEmpty(SelectedAccount.GetField("SavedJobId"))) JobID.Text = SelectedAccount.GetField("SavedJobId");
+            if (SelectedAccount == ServerAccount) return; // Rebuilding the list selects the account again, what was typed since then has to stay
+
+            ServerAccount = SelectedAccount;
+            ShowSavedServer(SelectedAccount);
         }
+
+        private const string DefaultPlaceId = "5315046213"; // Only fills the box the first time the program is opened
+
+        private Account ServerAccount; // The account the Place ID and Job ID were last filled in for
+        private (string PlaceId, string JobId)? OwnServer, ShownServer; // What the user typed, and the saved server that's shown instead of it
+
+        /// <returns>false if the account uses whatever is typed</returns>
+        private static bool GetSavedServer(Account account, out string PlaceId, out string JobId)
+        {
+            PlaceId = account.GetField("SavedPlaceId");
+            JobId = account.GetField("SavedJobId");
+
+            if (PlaceId == DefaultPlaceId && string.IsNullOrEmpty(JobId)) return false; // Saved by accident before a game was entered
+
+            return !string.IsNullOrEmpty(PlaceId) || !string.IsNullOrEmpty(JobId);
+        }
+
+        private bool IsShowingSavedServer => ShownServer is (string PlaceId, string JobId) && PlaceID.Text == PlaceId && JobID.Text == JobId;
+
+        /// <summary>
+        /// Fills in the server that's saved to an account, and puts back what the user typed for accounts without one.
+        /// </summary>
+        private void ShowSavedServer(Account account)
+        {
+            if (!IsShowingSavedServer) OwnServer = (PlaceID.Text, JobID.Text);
+
+            if (GetSavedServer(account, out string PlaceId, out string JobId))
+            {
+                PlaceID.Text = string.IsNullOrEmpty(PlaceId) ? OwnServer.Value.PlaceId : PlaceId;
+                JobID.Text = JobId;
+                ShownServer = (PlaceID.Text, JobID.Text);
+                SetStatus($"Showing the server saved to {(HideUsernamesCheckbox.Checked ? "this account" : account.Username)}");
+            }
+            else if (IsShowingSavedServer)
+            {
+                (PlaceID.Text, JobID.Text) = OwnServer.Value;
+                ShownServer = null;
+                SetStatus(null);
+            }
+        }
+
+        private void AccountsStrip_Opening(object sender, System.ComponentModel.CancelEventArgs e)
+        {
+            List<Account> Accounts = AccountsView.SelectedObjects.Cast<Account>().ToList();
+
+            BlackScreenMenuItem.Enabled = Accounts.Count > 0;
+            BlackScreenMenuItem.Text = Accounts.Count > 0 && Accounts.All(BlackScreen.IsOn) ? "Turn Off Black Screen" : "Turn On Black Screen";
+        }
+
+        private void BlackScreenMenuItem_Click(object sender, EventArgs e)
+        {
+            List<Account> Accounts = AccountsView.SelectedObjects.Cast<Account>().ToList();
+
+            if (Accounts.Count == 0) return;
+
+            bool On = !Accounts.All(BlackScreen.IsOn);
+
+            BlackScreen.Set(Accounts, On);
+            AccountsView.RefreshObjects(Accounts);
+            SetStatus($"Black screen {(On ? "on" : "off")} for {(Accounts.Count == 1 ? HideUsernamesCheckbox.Checked ? "this account" : Accounts[0].Username : $"{Accounts.Count} accounts")}");
+        }
+
+        public void OnBlackScreenChanged(Account account) => AccountsView.RefreshObject(account);
 
         private bool ConfirmEdit(string Field, string Value)
         {
@@ -1773,10 +1842,11 @@ namespace RBX_Alt_Manager
             }
 
             AltManagerWS?.Stop();
+            BlackScreen.RestoreAll();
 
             if (PlaceID == null || string.IsNullOrEmpty(PlaceID.Text)) return;
 
-            General.Set("SavedPlaceId", PlaceID.Text);
+            General.Set("SavedPlaceId", IsShowingSavedServer ? OwnServer.Value.PlaceId : PlaceID.Text);
             General.Set("SavedFollowUser", UserID.Text);
             IniSettings.Save("RAMSettings.ini");
         }
@@ -1903,6 +1973,12 @@ namespace RBX_Alt_Manager
             if (EconClient == null) return;
 
             PlaceTimer.Stop();
+
+            if (!IsShowingSavedServer && Regex.IsMatch(PlaceID.Text, @"^\d+$") && General.Get("SavedPlaceId") != PlaceID.Text) // Not only when closing, Windows can shut down or the program can crash before that
+            {
+                General.Set("SavedPlaceId", PlaceID.Text);
+                IniSettings.Save("RAMSettings.ini");
+            }
 
             RestRequest request = new RestRequest($"v2/assets/{PlaceID.Text}/details", Method.Get);
             request.AddHeader("Accept", "application/json");
@@ -2042,22 +2118,33 @@ namespace RBX_Alt_Manager
                     if (account.Fields.ContainsKey("SavedPlaceId") || account.Fields.ContainsKey("SavedJobId"))
                         HasSaved.Add(account);
 
-                if (HasSaved.Count > 0 && MessageBox.Show($"Are you sure you want to remove {HasSaved.Count} saved Place Ids?", "Roblox Account Manager", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.OK)
+                if (HasSaved.Count > 0 && MessageBox.Show($"Are you sure you want to remove {HasSaved.Count} saved Place Ids?", "Roblox Account Manager", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes)
+                {
                     foreach (Account account in HasSaved)
                     {
-                        account.RemoveField("SavedPlaceId");
-                        account.RemoveField("SavedJobId");
+                        account.Fields.Remove("SavedPlaceId");
+                        account.Fields.Remove("SavedJobId");
                     }
+
+                    SaveAccounts();
+                    SetStatus($"Removed the saved server of {HasSaved.Count} accounts");
+                }
+
+                return;
             }
+
+            if (AccountsView.SelectedObjects.Count == 0) { SetStatus("Select an account in the list first", true); return; }
+
+            bool Clear = string.IsNullOrEmpty(PlaceID.Text) && string.IsNullOrEmpty(JobID.Text);
 
             foreach (Account account in AccountsView.SelectedObjects)
             {
-                if (string.IsNullOrEmpty(PlaceID.Text) && string.IsNullOrEmpty(JobID.Text))
+                if (Clear)
                 {
                     account.RemoveField("SavedPlaceId");
                     account.RemoveField("SavedJobId");
 
-                    return;
+                    continue;
                 }
 
                 string PlaceId = CurrentPlaceId;
@@ -2068,6 +2155,10 @@ namespace RBX_Alt_Manager
                 account.SetField("SavedPlaceId", PlaceId);
                 account.SetField("SavedJobId", JobID.Text);
             }
+
+            int Count = AccountsView.SelectedObjects.Count;
+
+            SetStatus($"{(Clear ? "Removed the saved server of" : "Saved this server to")} {(Count == 1 ? "this account" : $"{Count} accounts")}");
         }
 
         private void AccountsView_ModelCanDrop(object sender, ModelDropEventArgs e)
@@ -2198,10 +2289,10 @@ namespace RBX_Alt_Manager
                 long PlaceId = PlaceID;
                 string JobId = JobID;
 
-                if (!FollowUser)
+                if (!FollowUser && GetSavedServer(account, out string SavedPlaceId, out string SavedJobId))
                 {
-                    if (!string.IsNullOrEmpty(account.GetField("SavedPlaceId")) && long.TryParse(account.GetField("SavedPlaceId"), out long PID)) PlaceId = PID;
-                    if (!string.IsNullOrEmpty(account.GetField("SavedJobId"))) JobId = account.GetField("SavedJobId");
+                    if (long.TryParse(SavedPlaceId, out long PID) && PID != PlaceId) (PlaceId, JobId) = (PID, string.Empty); // The typed Job ID belongs to another game
+                    if (!string.IsNullOrEmpty(SavedJobId)) JobId = SavedJobId;
                 }
 
                 SetStatus($"Opening {i + 1} of {Accounts.Count}{(Failed > 0 ? $", {Failed} failed" : "")}");

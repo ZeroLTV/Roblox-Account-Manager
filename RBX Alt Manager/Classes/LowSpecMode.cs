@@ -238,6 +238,28 @@ namespace RBX_Alt_Manager.Classes
         }
 
         /// <summary>
+        /// A client that's closed while its black screen is on saves the size it was shrunk to, the next one would open at that size.
+        /// </summary>
+        public static void FixWindowSize()
+        {
+            FileInfo SettingsFile = FindClientSettings(RobloxFolder);
+
+            if (SettingsFile == null || SettingsFile.IsReadOnly) return;
+
+            XDocument Document = XDocument.Load(SettingsFile.FullName, LoadOptions.PreserveWhitespace);
+            XElement Size = Document.Descendants("Vector2").FirstOrDefault(Element => (string)Element.Attribute("name") == "StartScreenSize");
+
+            bool TooSmall(string Axis, double Minimum) => double.TryParse(Size?.Element(Axis)?.Value, NumberStyles.Float, CultureInfo.InvariantCulture, out double Value) && Value > 0 && Value < Minimum;
+
+            if (!TooSmall("X", 400) && !TooSmall("Y", 300)) return;
+
+            Size.Element("X").Value = "800";
+            Size.Element("Y").Value = "600";
+
+            ReplaceFile(SettingsFile.FullName, $"{Document.Declaration}{Document.ToString(SaveOptions.DisableFormatting)}");
+        }
+
+        /// <summary>
         /// Writes to a temporary file first, a crash or full disk can't leave the user with half a settings file.
         /// </summary>
         public static void ReplaceFile(string FileName, string Contents)

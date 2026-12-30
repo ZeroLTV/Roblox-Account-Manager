@@ -38,6 +38,7 @@ namespace RBX_Alt_Manager.Classes
                 }
 
                 Try("ClientAppSettings", () => PatchFlags(Options, State, Problems));
+                try { LowSpecMode.FixWindowSize(); } catch (Exception x) { Program.Logger.Error($"Failed to check the window size: {x}"); } // Not worth a warning, and a broken file is reported below
                 Try("Roblox settings", () => PatchClientSettings(Options, State, Problems));
 
                 if (State.ToString() != OldState)

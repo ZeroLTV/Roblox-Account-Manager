@@ -18,6 +18,9 @@ namespace RBX_Alt_Manager.Classes
         [DllImport("user32.dll", SetLastError = true)]
         static extern bool GetWindowRect(IntPtr hWnd, out RECT lpRect);
 
+        [DllImport("user32.dll")]
+        static extern bool IsIconic(IntPtr hWnd);
+
         [StructLayout(LayoutKind.Sequential)]
         public struct RECT
         {
@@ -86,7 +89,7 @@ namespace RBX_Alt_Manager.Classes
                 }
                 catch (Exception x) { Program.Logger.Error($"Error with checking for Memory & Window Title: {x.Message}\n{x.StackTrace}"); }
 
-                if (RememberWindowPositions && (DateTime.Now - process.StartTime).TotalSeconds > 30)
+                if (RememberWindowPositions && !IsIconic(process.MainWindowHandle) && !BlackScreen.IsCovered(process.MainWindowHandle) && (DateTime.Now - process.StartTime).TotalSeconds > 30)
                 {
                     var TrackerMatch = Regex.Match(CommandLine, @"\-b (\d+)");
                     string TrackerID = TrackerMatch.Success ? TrackerMatch.Groups[1].Value : string.Empty;
